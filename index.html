@@ -10,180 +10,152 @@ try{
   document.documentElement.style.setProperty('--main','#111111');
 }catch(e){}
 </script>
-<!-- Font diganti sesuai gambar: Rubik Beastly (Spiky/Jagged) + Silkscreen/Press Start 2P Italic (Pixel Slanted) -->
-<link href="https://fonts.googleapis.com/css2?family=Rubik+Beastly&family=Silkscreen:wght@400;700&family=Press+Start+2P&family=Chakra+Petch:ital,wght@0,600;0,700;1,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@600;800;900&display=swap" rel="stylesheet">
 <style>
-:root{
-  --main:#111111;
-  --blue:#EDEDED;
-  --salmon:#D9D9D9;
-  --bg:#FFFFFF;
-  --font-spiky:'Rubik Beastly', cursive;
-  --font-pixel:'Silkscreen', 'Press Start 2P', monospace;
-  --font-sub:'Chakra Petch', sans-serif;
-}
+:root{--main:#111111;--blue:#EDEDED;--salmon:#D9D9D9;--bg:#FFFFFF}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{
-  margin:0;
-  font-family:var(--font-sub);
-  font-style:italic;
-  background:var(--bg);
-  background-image:radial-gradient(#0002 1.5px,transparent 1.5px);
-  background-size:16px 16px;
-  padding-bottom:96px;
-  overflow-x:hidden
-}
+body{margin:0;font-family:Inter,sans-serif;background:var(--bg);background-image:radial-gradient(#0002 1.5px,transparent 1.5px);background-size:16px 16px;padding-bottom:96px;overflow-x:hidden}
 body.lock{pointer-events:none}
-
-/* Font Judul Besar Spiky seperti GLOBAL CHAT */
-.pix, .title, .card h2, h1, h2, h3 {
-  font-family:var(--font-spiky);
-  font-style:normal;
-  letter-spacing:1.5px;
-  line-height:1.4;
-  text-transform:uppercase;
-}
-
-/* Font Label/Subjudul Pixel Miring seperti DARKVERSE COMMUNITY */
-.win-head, .btn, .btn-dap, .btn-theme, .tag, .sticker, .marquee div,
-.tabs button, .prod-pick button, .akses b, .akses strong, .btn-simpan,
-.nav button, .menu-item, .intro-win .win-head, .aktif, .price-box b {
-  font-family:var(--font-pixel);
-  font-style:italic;
-  letter-spacing:0.8px;
-  text-transform:uppercase;
-  transform:skewX(-8deg);
-}
-
+.pix{font-family:'Press Start 2P',monospace;line-height:1.6}
 button{position:relative;overflow:hidden;cursor:pointer}
 button:active{transform:translate(2px,2px) scale(.97);box-shadow:1px 1px 0 #000!important}
 .ripple{position:absolute;border-radius:50%;background:#0003;transform:scale(0);animation:rip .55s forwards;pointer-events:none}
 @keyframes rip{to{transform:scale(4);opacity:0}}
-
-#intro{
-  position:fixed;inset:0;z-index:99999;background:#fff;
-  background-image:radial-gradient(#0002 1.5px,transparent 1.5px);background-size:16px 16px;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px;
-  transition:opacity .55s,visibility .55s
-}
+#intro{position:fixed;inset:0;z-index:99999;background:#fff;background-image:radial-gradient(#0002 1.5px,transparent 1.5px);background-size:16px 16px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px;transition:opacity .55s,visibility .55s}
 #intro.hide{opacity:0;visibility:hidden;pointer-events:none}
-#introSpeaker{
-  position:absolute;top:16px;right:16px;width:48px;height:48px;background:#fff;
-  border:3px solid #000;box-shadow:4px 4px 0 #000;display:grid;place-items:center;cursor:pointer
-}
+#introSpeaker{position:absolute;top:16px;right:16px;width:48px;height:48px;background:#fff;border:3px solid #000;box-shadow:4px 4px 0 #000;display:grid;place-items:center;cursor:pointer}
 .intro-win{width:min(420px,94vw);border:3.5px solid #000;background:#fff;box-shadow:7px 7px 0 #000}
 .intro-win video{width:100%;height:min(62vh,560px);display:block;object-fit:cover;background:#000}
 .loadbar{width:min(390px,88vw);height:16px;border:3px solid #000;background:#fff;margin:16px 0 14px;box-shadow:4px 4px 0 #000;overflow:hidden}
 .loadbar i{display:block;height:100%;width:0;background:#000}
-.btn{border:3px solid #000;background:var(--main);color:#fff;padding:13px 16px;font-size:10px;box-shadow:4px 4px 0 #000}
+.btn{border:3px solid #000;background:var(--main);color:#fff;padding:13px 16px;font-family:'Press Start 2P';font-size:10px;box-shadow:4px 4px 0 #000}
 .btn.white{background:#fff;color:#000}.btn.blue{background:#fff;color:#000}.btn.black{background:#000;color:#fff}.btn.salmon{background:#000;color:#fff}
-
-.header{
-  position:sticky;top:0;z-index:90;height:64px;background:var(--main);
-  border-bottom:4px solid #000;display:flex;justify-content:space-between;align-items:center;padding:0 12px
-}
-.btn-dap,.btn-theme{
-  border:3px solid #000;background:#fff;padding:10px 13px;display:flex;gap:8px;align-items:center;
-  font-size:11px;box-shadow:4px 4px 0 #000
-}
+.header{position:sticky;top:0;z-index:90;height:64px;background:var(--main);border-bottom:4px solid #000;display:flex;justify-content:space-between;align-items:center;padding:0 12px}
+.btn-dap,.btn-theme{border:3px solid #000;background:#fff;padding:10px 13px;display:flex;gap:8px;align-items:center;font-family:'Press Start 2P';font-size:11px;box-shadow:4px 4px 0 #000}
 #themeBg{position:fixed;inset:0;z-index:500;display:none}#themeBg.show{display:block}
-#themePop{
-  position:fixed;top:72px;right:10px;z-index:501;width:225px;background:#fff;
-  border:3.5px solid #000;box-shadow:6px 6px 0 #000;padding:12px;opacity:0;
-  transform:scale(.7);pointer-events:none;transition:.3s;transform-origin:top right
-}
+#themePop{position:fixed;top:72px;right:10px;z-index:501;width:225px;background:#fff;border:3.5px solid #000;box-shadow:6px 6px 0 #000;padding:12px;opacity:0;transform:scale(.7);pointer-events:none;transition:.3s;transform-origin:top right}
 #themePop.show{opacity:1;transform:scale(1);pointer-events:auto}
-.theme-pill{
-  width:100%;border:3px solid #000;background:#fff;padding:9px;margin-bottom:8px;
-  display:flex;justify-content:space-between;font-weight:900;box-shadow:3px 3px 0 #000;
-  font-family:var(--font-pixel);font-style:italic;font-size:9px
-}
+.theme-pill{width:100%;border:3px solid #000;background:#fff;padding:9px;margin-bottom:8px;display:flex;justify-content:space-between;font-weight:900;box-shadow:3px 3px 0 #000}
 .theme-dot{width:18px;height:18px;border-radius:50%;border:2.5px solid #000;display:inline-block;vertical-align:-4px;margin-right:7px}
 .aktif{font-size:9px;background:#000;color:#fff;padding:3px 7px}
-
 .wrap{max-width:560px;margin:auto;padding:14px 12px}
 .win{border:3px solid #000;background:#fff;box-shadow:6px 6px 0 #000;margin-bottom:16px;overflow:hidden}
-.win-head{
-  background:var(--main);color:#fff;border-bottom:3px solid #000;padding:9px 12px;
-  display:flex;justify-content:space-between;align-items:center;font-size:11px
-}
-.win-btns span{display:inline-grid;place-items:center;width:24px;height:24px;background:#fff;color:#000;border:2px solid #000;margin-left:4px;transform:skewX(8deg)}
+.win-head{background:var(--main);color:#fff;border-bottom:3px solid #000;padding:9px 12px;display:flex;justify-content:space-between;align-items:center;font-family:'Press Start 2P';font-size:11px}
+.win-btns span{display:inline-grid;place-items:center;width:24px;height:24px;background:#fff;color:#000;border:2px solid #000;margin-left:4px}
 .banner{position:relative}.banner img,.banner video{width:100%;display:block;aspect-ratio:16/9;object-fit:cover;background:#111}
 .checker{height:14px;background:repeating-conic-gradient(#000 0% 25%,#fff 0% 50%) 0 0/14px 14px;border-top:3px solid #000}
-.sticker{
-  position:absolute;background:#fff;color:#000;border:2.5px solid #000;box-shadow:3px 3px 0 #000;
-  padding:5px 8px;font-size:9px;animation:goyang 2.2s ease-in-out infinite;z-index:2
-}
+.sticker{position:absolute;background:#fff;color:#000;border:2.5px solid #000;box-shadow:3px 3px 0 #000;padding:5px 8px;font-family:'Press Start 2P';font-size:9px;animation:goyang 2.2s ease-in-out infinite;z-index:2}
 .sticker.b{animation-delay:.7s;background:#000;color:#fff}
-@keyframes goyang{0%,100%{transform:skewX(-8deg) rotate(-5deg) translateX(-5px)}50%{transform:skewX(-8deg) rotate(3deg) translateX(7px)}}
-
-.speaker{
-  position:absolute;right:10px;bottom:10px;width:42px;height:42px;background:#fff;
-  border:3px solid #000;box-shadow:3px 3px 0 #000;display:grid;place-items:center;cursor:pointer;z-index:2
-}
-.marquee{
-  background:#000;color:#fff;border:3px solid #000;box-shadow:5px 5px 0 #000;overflow:hidden;
-  white-space:nowrap;padding:9px 0;margin-bottom:16px;transform:rotate(-1deg)
-}
-.marquee div{display:inline-block;animation:jalan 18s linear infinite;font-size:10px}
+@keyframes goyang{0%,100%{transform:rotate(-5deg) translateX(-5px)}50%{transform:rotate(3deg) translateX(7px)}}
+.speaker{position:absolute;right:10px;bottom:10px;width:42px;height:42px;background:#fff;border:3px solid #000;box-shadow:3px 3px 0 #000;display:grid;place-items:center;cursor:pointer;z-index:2}
+.marquee{background:#000;color:#fff;border:3px solid #000;box-shadow:5px 5px 0 #000;overflow:hidden;white-space:nowrap;padding:9px 0;margin-bottom:16px;transform:rotate(-1deg)}
+.marquee div{display:inline-block;animation:jalan 18s linear infinite;font-family:'Press Start 2P';font-size:10px}
 @keyframes jalan{to{transform:translateX(-50%)}}
-.akun{
-  background:#fff;border:3px solid #000;box-shadow:6px 6px 0 #000;padding:14px;
-  display:flex;align-items:center;gap:12px;margin-bottom:16px
-}
-.avatar{
-  width:52px;height:52px;background:#000;color:#fff;border:3px solid #000;
-  display:grid;place-items:center;font-family:var(--font-spiky);flex-shrink:0;font-size:20px
-}
+.akun{background:#fff;border:3px solid #000;box-shadow:6px 6px 0 #000;padding:14px;display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.avatar{width:52px;height:52px;background:#000;color:#fff;border:3px solid #000;display:grid;place-items:center;font-family:'Press Start 2P';flex-shrink:0}
 .page{display:none}.page.active{display:block}
-.tag{
-  display:inline-block;background:#000;color:#fff;border:3px solid #000;box-shadow:3px 3px 0 #000;
-  padding:7px 10px;font-size:9px;transform:skewX(-8deg) rotate(-2deg)
-}
-.title{font-size:29px;line-height:1.55;margin:16px 0}
-.title .box{
-  background:#000;color:#fff;border:3px solid #000;padding:2px 10px;box-shadow:5px 5px 0 #000;
-  display:inline-block;transform:rotate(-2deg)
-}
+.tag{display:inline-block;background:#000;color:#fff;border:3px solid #000;box-shadow:3px 3px 0 #000;padding:7px 10px;font-family:'Press Start 2P';font-size:9px;transform:rotate(-2deg)}
+.title{font-family:'Press Start 2P';font-size:29px;line-height:1.55;margin:16px 0}
+.title .box{background:#000;color:#fff;border:3px solid #000;padding:2px 10px;box-shadow:5px 5px 0 #000;display:inline-block;transform:rotate(-2deg)}
 .card{border:3.5px solid #000;background:#fff;box-shadow:6px 6px 0 #000;padding:16px;margin:14px 0}
-.card p, .card li{font-family:var(--font-sub);font-style:italic;font-weight:600}
-.info-card{
-  border:3.5px solid #000;background:#fff;box-shadow:5px 5px 0 #000;padding:15px;
-  display:flex;justify-content:space-between;font-weight:900;margin-bottom:12px;cursor:pointer;
-  font-family:var(--font-pixel);font-style:italic;font-size:11px
-}
+.info-card{border:3.5px solid #000;background:#fff;box-shadow:5px 5px 0 #000;padding:15px;display:flex;justify-content:space-between;font-weight:900;margin-bottom:12px;cursor:pointer}
 .tabs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
-.tabs button{border:3px solid #000;background:#fff;padding:15px;font-size:11px;box-shadow:5px 5px 0 #000}
+.tabs button{border:3px solid #000;background:#fff;padding:15px;font-family:'Press Start 2P';font-size:11px;box-shadow:5px 5px 0 #000}
 .tabs button.on{background:#000;color:#fff}
 .prod-pick{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 12px}
-.prod-pick button{flex:0 0 auto;border:3px solid #000;background:#fff;padding:11px 13px;font-size:9px;box-shadow:4px 4px 0 #000}
+.prod-pick button{flex:0 0 auto;border:3px solid #000;background:#fff;padding:11px 13px;font-family:'Press Start 2P';font-size:9px;box-shadow:4px 4px 0 #000}
 .prod-pick button.on{background:#000;color:#fff}
 .akses-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .akses{border:3px solid #000;box-shadow:6px 6px 0 #000;padding:16px 14px;cursor:pointer;min-height:118px;text-align:left;width:100%}
-.akses b{font-size:12px;display:block;line-height:1.6}
-.akses span{display:block;margin:10px 0;font-size:14px;font-style:italic}
-.akses strong{font-size:13px}
+.akses b{font-family:'Press Start 2P';font-size:12px;display:block;line-height:1.6}
+.akses span{display:block;margin:10px 0;font-size:14px}
+.akses strong{font-family:'Press Start 2P';font-size:13px}
 .akses.c0{background:#fff;color:#000}.akses.c1{background:#000;color:#fff}.akses.c2{background:#EDEDED;color:#000}.akses.c3{background:#222;color:#fff}.akses.c4{background:#fff;color:#000}.akses.c5{background:#D9D9D9;color:#000}
 .akses.sel{background:#fff!important;color:#000!important;outline:4px solid #000;box-shadow:6px 6px 0 #000}
-
-.bottom-bar{
-  position:fixed;left:12px;right:12px;bottom:82px;z-index:70;max-width:536px;margin:auto;
-  background:#fff;border:3px solid #000;box-shadow:6px 6px 0 #000;padding:13px 14px;
-  display:none;justify-content:space-between;align-items:center;gap:10px
-}
+.bottom-bar{position:fixed;left:12px;right:12px;bottom:82px;z-index:70;max-width:536px;margin:auto;background:#fff;border:3px solid #000;box-shadow:6px 6px 0 #000;padding:13px 14px;display:none;justify-content:space-between;align-items:center;gap:10px}
 .bottom-bar.show{display:flex}
-.uprole{background:#000;color:#fff;border:3px solid #000;box-shadow:5px 5px 0 #000;padding:14px;margin:16px 0;font-size:14px;font-style:italic}
+.uprole{background:#000;color:#fff;border:3px solid #000;box-shadow:5px 5px 0 #000;padding:14px;margin:16px 0;font-size:14px}
 .uprole a{color:#fff}
 .card-icon{width:58px;height:58px;border:3px solid #000;display:flex;align-items:center;justify-content:center;box-shadow:3px 3px 0 #000}
 .btn-contact{width:100%;border:3.5px solid #000;border-radius:999px;padding:14px;font-weight:900;box-shadow:4px 4px 0 #000}
-label{font-weight:900;font-size:13px;display:block;margin:14px 0 6px;font-family:var(--font-pixel);font-style:italic}
-input{width:100%;border:3px solid #000;padding:13px;font-size:15px;outline:none;font-family:var(--font-sub);font-style:italic}
+label{font-weight:900;font-size:13px;display:block;margin:14px 0 6px}
+input{width:100%;border:3px solid #000;padding:13px;font-size:15px;outline:none;font-family:Inter}
 .nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:4px solid #000;display:flex;gap:8px;padding:8px;z-index:80}
-.nav button{
-  flex:1;border:3.5px solid #000;background:#fff;padding:9px 2px;font-weight:900;font-size:10px;
-  display:flex;flex-direction:column;align-items:center;gap:4px;box-shadow:3px 3px 0 #000
-}
+.nav button{flex:1;border:3.5px solid #000;background:#fff;padding:9px 2px;font-weight:900;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:4px;box-shadow:3px 3px 0 #000}
 .nav button.on{background:#000;color:#fff}
+.nav button.on svg{stroke:#fff}
+#menuBg{position:fixed;inset:0;background:#0009;z-index:200;opacity:0;pointer-events:none;transition:.35s}#menuBg.show{opacity:1;pointer-events:auto}
+#menuDrawer{position:fixed;top:0;left:0;bottom:0;width:82%;max-width:360px;background:#fff;border-right:4px solid #000;z-index:201;transform:translateX(-105%);transition:.55s;overflow-y:auto;padding-bottom:20px}
+#menuDrawer.show{transform:none}
+.menu-top{background:var(--main);border-bottom:4px solid #000;padding:16px;display:flex;justify-content:space-between;position:sticky;top:0}
+.menu-item{border:3.5px solid #000;padding:14px 16px;font-weight:900;box-shadow:4px 4px 0 #000;margin:10px 12px 0;cursor:pointer;background:#fff}
+#pageTrans{position:fixed;inset:0;background:#fff;z-index:9000;opacity:0;pointer-events:none;transition:.35s}#pageTrans.on{opacity:1}
+.modal-bg{position:fixed;inset:0;background:#000a;z-index:400;display:flex;align-items:flex-start;justify-content:center;padding:12px;overflow-y:auto;opacity:0;pointer-events:none;transition:.3s}
+.modal-bg.show{opacity:1;pointer-events:auto}
+.modal{width:100%;max-width:460px;background:#fff;border:3.5px solid #000;box-shadow:8px 8px 0 #000}
+.modal-body{padding:16px}
+.qris-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.qris-x{width:58px;height:52px;background:#000;color:#fff;border:3px solid #000;box-shadow:4px 4px 0 #000;display:grid;place-items:center;cursor:pointer}
+.price-box{background:#000;color:#fff;border:3px solid #000;box-shadow:5px 5px 0 #000;padding:16px;display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.dana-box{border:3px solid #000;background:#fff;padding:16px;text-align:center;box-shadow:5px 5px 0 #000}
+.btn-simpan{width:100%;background:#000;color:#fff;border:3px solid #000;box-shadow:5px 5px 0 #000;padding:16px;font-family:'Press Start 2P';font-size:11px;margin-top:16px}
+.upload{border:3px dashed #000;background:#EDEDED;padding:18px;text-align:center;margin-top:14px;cursor:pointer;display:flex;gap:10px;align-items:center;justify-content:center;font-weight:800}
+.detail-box{margin-top:14px;border:3px solid #000;background:#fff;padding:12px;box-shadow:4px 4px 0 #000}
+.detail-row{display:flex;justify-content:space-between;font-size:13px;margin-bottom:8px}.detail-row .k{color:#888}.detail-row .v{font-weight:800;text-align:right}
+.note-box{margin-top:12px;border:2px solid #000;background:#EDEDED;padding:11px;font-size:12px;line-height:1.5}
+.dap-select-wrap{position:relative}.dap-select-btn{width:100%;padding:12px;border:2.5px solid #000;background:#fff;display:flex;justify-content:space-between;font-weight:800;box-shadow:3px 3px 0 #000;cursor:pointer}
+.dap-select-list{position:absolute;top:calc(100% + 8px);left:0;right:0;z-index:99;background:#fff;border:2.5px solid #000;box-shadow:4px 4px 0 #000;max-height:0;opacity:0;overflow:hidden;transition:.3s;pointer-events:none}
+.dap-select-wrap.open .dap-select-list{max-height:280px;opacity:1;overflow-y:auto;pointer-events:auto}
+.dap-opt{padding:13px;font-weight:800;border-bottom:1px dashed #0004;cursor:pointer;display:flex;justify-content:space-between}.dap-opt.active{background:#EDEDED}
+.dap-opt .dot{width:18px;height:18px;border:2px solid #000;border-radius:50%}.dap-opt.active .dot{background:#000}
+.dap-overlay{position:fixed;inset:0;background:#0009;z-index:999;display:none;align-items:flex-end;justify-content:center;padding:12px}.dap-overlay.show{display:flex}
+.dap-modal{width:100%;max-width:480px;background:#fff;border:3px solid #000;box-shadow:6px 6px 0 #000;padding:20px}
+.dap-btn{flex:1;padding:13px;border:3px solid #000;font-weight:900;box-shadow:3px 3px 0 #000;background:#fff}
+</style></head><body>
+
+<div id="intro"><div id="introSpeaker" onclick="toggleIntroSuara()"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.4"><path d="M11 5 6 9H3v6h3l5 4z" fill="black"/><path d="M15 9c1.5 1.8 1.5 4.2 0 6M18 7c2.5 3 2.5 7 0 10"/></svg></div>
+<div class="intro-win"><div class="win-head"><span>intro.exe</span><span class="win-btns"><span>-</span><span>□</span><span style="background:#000;color:#fff" onclick="skipIntro()">X</span></span></div>
+<video id="introVid" src="intro.mp4" autoplay muted playsinline preload="auto"></video></div>
+<div class="loadbar"><i id="introBar"></i></div>
+<div style="display:flex;gap:12px"><button class="btn white" id="btnSuara" onclick="toggleIntroSuara()">Suara: mati</button><button class="btn" onclick="skipIntro()">Skip &gt;&gt;</button></div></div>
+
+<div id="pageTrans"></div>
+<div class="header"><div class="btn-dap" onclick="openMenu()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="3"><path d="M4 6h16M4 12h16M4 18h16"/></svg>VarrOrder</div>
+<div class="btn-theme" onclick="toggleThemePop(event)"><svg width="27" height="27" viewBox="0 0 24 24"><path d="M12 3C7 3 3 7 3 12c0 3.5 2 6.5 5 8 .8.4 1.5-.2 1.2-1-.2-.6-.4-1.2 0-1.8.4-.6 1.2-.7 1.8-.4.6.3 1.4.2 1.8-.4.4-.6.1-1.4-.5-1.7-.8-.4-1.1-1.4-.6-2.1.5-.7 1.5-.8 2.2-.3.9.6 2.1.1 2.4-.9.3-1-.3-2.1-1.3-2.4-1.1-.3-1.6-1.6-1-2.5.6-.9 1.8-1 2.5-.3 1 1 2.5.3 2.5-1C21 4 19 3 12 3Z" fill="#111" stroke="black" stroke-width="2"/><circle cx="7.5" cy="10.5" r="1.3" fill="#fff"/><circle cx="10" cy="7" r="1.3" fill="#fff"/><circle cx="14" cy="7.5" r="1.3" fill="#fff"/></svg></div></div>
+<div id="themeBg" onclick="closeThemePop()"></div>
+<div id="themePop"><h4 class="pix" style="font-size:11px;margin:0 0 10px">PILIH WARNA TEMA</h4>
+<button class="theme-pill" data-color="#111111" onclick="pickTheme('#111111')"><span><span class="theme-dot" style="background:linear-gradient(90deg,#000 50%,#fff 50%)"></span>Hitam Putih</span><span class="aktif">AKTIF</span></button>
+<button class="theme-pill" data-color="#FF5A5A" onclick="pickTheme('#FF5A5A')"><span><span class="theme-dot" style="background:#FF5A5A"></span>Merah Pixel</span><span class="aktif" style="display:none">AKTIF</span></button>
+<button class="theme-pill" data-color="#FFDE59" onclick="pickTheme('#FFDE59')"><span><span class="theme-dot" style="background:#FFDE59"></span>Kuning</span><span class="aktif" style="display:none">AKTIF</span></button>
+<button class="theme-pill" data-color="#B388FF" onclick="pickTheme('#B388FF')"><span><span class="theme-dot" style="background:#B388FF"></span>Ungu</span><span class="aktif" style="display:none">AKTIF</span></button>
+<button class="theme-pill" data-color="#8AFF8A" onclick="pickTheme('#8AFF8A')"><span><span class="theme-dot" style="background:#8AFF8A"></span>Hijau</span><span class="aktif" style="display:none">AKTIF</span></button>
+<button class="theme-pill" data-color="#7AC7FF" onclick="pickTheme('#7AC7FF')"><span><span class="theme-dot" style="background:#7AC7FF"></span>Biru</span><span class="aktif" style="display:none">AKTIF</span></button></div>
+
+<div class="wrap">
+<div id="page-home" class="page active">
+<div class="win"><div class="win-head"><span>VarrOrder.exe</span><span class="win-btns"><span>-</span><span>□</span><span style="background:#000;color:#fff">X</span></span></div>
+<div class="banner"><img src="banner.jpg" onerror="this.src='https://via.placeholder.com/800x450/111111/FFFFFF?text=VarrOrder'"><span class="sticker" style="top:12px;left:10px">DANA ONLY</span><span class="sticker b" style="bottom:12px;right:10px">Auto Order</span></div><div class="checker"></div></div>
+<div class="win"><div class="win-head" style="background:#000"><span>LAYERS.exe</span><span class="win-btns"><span>-</span><span>□</span><span style="background:#fff;color:#000">X</span></span></div>
+<div class="banner"><video id="vid" src="layers.mp4" autoplay muted loop playsinline></video><span class="sticker" style="top:12px;left:10px">DANA ONLY</span><span class="sticker b" style="bottom:12px;left:10px">Auto order</span>
+<div class="speaker" onclick="toggleSuara()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.4"><path d="M11 5 6 9H3v6h3l5 4z" fill="black"/><path d="M15 9c1.5 1.8 1.5 4.2 0 6"/></svg></div></div></div>
+<div class="marquee"><div>Web VarrOrder jual panel server ✦ Panel 3GB sampai Unlimited ✦ Bayar TF Dana Only ✦&nbsp;Web VarrOrder jual panel server ✦ Panel 3GB sampai Unlimited ✦ Bayar TF Dana Only ✦&nbsp;</div></div>
+<div class="akun"><div class="avatar" id="ava">U</div><div style="flex:1"><div style="font-size:13px">Akun kamu</div><b class="pix" id="namaUser" style="font-size:12px">User</b></div><button class="btn" onclick="ubahNama()">Ubah</button></div>
+<span class="tag">● PRODUCT &amp; TESTIMONI</span>
+<div class="title">PANEL<br><span class="box">SERVER</span><br>BUAT<br>APLIKASI</div>
+<p>VarrOrder menjual panel untuk menghidupkan aplikasi kamu. Tersedia Panel 3GB sampai Unlimited, proses lewat admin, fast respon dan amanah.</p>
+<button class="btn black" onclick="goPage('produk')">JELAJAHI PRODUCT →</button>
+<div class="card" style="background:#000;color:#fff"><span class="tag" style="background:#fff;color:#000">● VARR OFFICIALLY</span><p style="font-weight:700">Tempat order panel server. Periksa informasi produk dan ketentuan sebelum melakukan transaksi.</p><div>© 2026 Varr Officially.</div></div>
+<div class="info-card" onclick="goPage('produk')"><span>Jelajahi Product</span><span>↗</span></div>
+<div class="info-card" style="background:#000;color:#fff" onclick="goPage('tutorial')"><span>Tutorial Membeli</span><span>→</span></div>
+<div class="info-card" onclick="goPage('aturan')"><span>Aturan Jual Beli</span><span>→</span></div>
+</div>
+
+<div id="page-tutorial" class="page"><div class="card" style="background:#000;color:#fff;margin-top:0"><div style="display:inline-block;background:#fff;color:#000;padding:6px 10px;font-size:11px;font-weight:900">VARR OFFICIALLY • PANDUAN PEMBELI</div><h2 class="pix" style="font-size:18px">TUTORIAL BELI</h2><p>Ikuti langkah berikut untuk memilih panel, menyelesaikan pembayaran, dan menghubungi admin.</p></div>
+<div class="card"><h3>Langkah Pembelian Panel</h3><p><b>1. Buka halaman Product.</b> Pilih panel dari katalog.</p><p><b>2. Periksa detail panel.</b> Pastikan ukuran RAM sesuai kebutuhan aplikasi kamu.</p><p><b>3. Pilih panel.</b> Pilih 3GB sampai Unlimited, pastikan total harga benar.</p><p><b>4. Periksa pesanan</b> di bar bawah sebelum bayar.</p><p><b>5. TF Dana Only</b> ke nomor 083196097318 sesuai nominal.</p><p><b>6. Upload bukti TF</b> lalu hubungi admin via WhatsApp/Telegram untuk minta panelnya.</p><p><b>7. Tunggu konfirmasi.</b> Panel dikirim admin setelah pembayaran diverifikasi. Simpan bukti transaksi.</p></div>
+<div class="card" style="background:#EDEDED"><b>Tips:</b> Tanyakan ke admin sebelum membayar kalau bingung pilih ukuran panel. Jangan bagikan password panel kamu ke orang lain.</div>
+<button class="btn black" onclick="goPage('produk')">→ Mulai Belanja</button></div>
+
+<div id="page-aturan" class="page"><div class="card" style="background:#000;color:#fff;margin-top:0"><div style="display:inline-block;background:#fff;color:#000;padding:6px 10px;font-size:11px;font-weight:900">VARR OFFICIALLY • INFORMASI PEMBELI</div><h2 class="pix"n.on{background:#000;color:#fff}
 .nav button.on svg{stroke:#fff}
 #menuBg{position:fixed;inset:0;background:#0009;z-index:200;opacity:0;pointer-events:none;transition:.35s}#menuBg.show{opacity:1;pointer-events:auto}
 #menuDrawer{position:fixed;top:0;left:0;bottom:0;width:82%;max-width:360px;background:#fff;border-right:4px solid #000;z-index:201;transform:translateX(-105%);transition:.55s;overflow-y:auto;padding-bottom:20px}
