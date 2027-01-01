@@ -1,454 +1,324 @@
 <!DOCTYPE html>
-<html lang="id">
-<head>
+<html lang="id"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<meta name="google-site-verification" content="_dugTdZmeX7oVVk9LeehDWm2tj2K6oQz4OUPmINrQfw" />
-<title>DAP ORDER</title>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800;900&family=Inter:wght@600;800&display=swap" rel="stylesheet">
-<script>/* FIX 4 - TEMA LANGSUNG DI-LOAD SEBELUM WEB KEBUKA, BIAR GAK BALIK KE KUNING */try{var _t=localStorage.getItem('main')||localStorage.getItem('dap_theme');if(_t){document.documentElement.style.setProperty('--main',_t)}}catch(e){}</script>
-<style>
-:root{--main:#FFDE59;--bg:#F2EFFF}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;font-family:Inter;background:var(--bg);background-image:linear-gradient(#0000000e 1px,transparent 1px),linear-gradient(90deg,#0000000e 1px,transparent 1px);background-size:26px 26px;padding-bottom:88px;-webkit-overflow-scrolling:touch;transition:background .5s ease;overflow-x:hidden}
-/* === FIX 1 - GAK NGANGKAT LAGI: HAPUS translateY === */
-html{scroll-behavior:smooth}
-::-webkit-scrollbar{width:8px}::-webkit-scrollbar-thumb{background:#000;border-radius:99px;border:2px solid var(--bg)}
-.header{position:sticky;top:0;z-index:90;height:64px;background:var(--main);border-bottom:4px solid #000;display:flex;justify-content:space-between;align-items:center;padding:0 12px;transition:background .5s ease}
-.btn-dap{border:3.5px solid #000;background:#fff;border-radius:18px;padding:10px 16px;display:flex;gap:8px;align-items:center;font-family:'Bricolage Grotesque';font-weight:900;font-size:14px;box-shadow:4px 4px 0 #000;cursor:pointer;position:relative;overflow:hidden}
-.btn-theme{border:3.5px solid #000;background:#fff;width:68px;height:44px;border-radius:18px;display:flex;align-items:center;justify-content:center;box-shadow:4px 4px 0 #000;cursor:pointer;position:relative;overflow:hidden}
-button,.btn-dap,.btn-theme,.btn-jelajah,.info-card,.menu-item,.btn-contact,.p-card,.theme-pill{position:relative;overflow:hidden;transition:transform .18s cubic-bezier(.34,1.56,.64,1), box-shadow .18s ease, filter .18s ease, background .5s ease!important;will-change:transform}
-button:active,.btn-dap:active,.btn-theme:active,.btn-jelajah:active,.info-card:active,.menu-item:active,.btn-contact:active,.p-card:active{transform:scale(.93) translateY(3px)!important;box-shadow:1px 1px 0 #000!important;filter:brightness(1.08)}
-.ripple{position:absolute;border-radius:50%;background:rgba(0,0,0,.18);transform:scale(0);animation:rippleAnim .6s ease-out forwards;pointer-events:none;z-index:5}
-@keyframes rippleAnim{to{transform:scale(4);opacity:0}}
-/* FIX 1 - STAGGER TANPA NAIK-TURUN, CUMA NGEMBANG DIKIT */
-@keyframes dapStagger{0%{opacity:0;transform:scale(1.03);filter:blur(6px)}100%{opacity:1;transform:scale(1);filter:blur(0)}}
-.page{display:none}.page.active{display:block}
-.page.active > *,.page.active .grid > *,.page.active .card,.page.active .info-card{animation:dapStagger .55s cubic-bezier(.34,1.56,.64,1) both}
-.page.active > *:nth-child(1){animation-delay:.02s}.page.active > *:nth-child(2){animation-delay:.1s}.page.active > *:nth-child(3){animation-delay:.18s}.page.active > *:nth-child(4){animation-delay:.26s}.page.active > *:nth-child(5){animation-delay:.34s}.page.active > *:nth-child(6){animation-delay:.42s}.page.active > *:nth-child(7){animation-delay:.5s}.page.active > *:nth-child(8){animation-delay:.58s}
-.scroll-reveal{opacity:0;transition:opacity .6s ease}
-.scroll-reveal.in-view{opacity:1}
-.tag{display:inline-block;background:var(--main);border:3px solid #000;border-radius:8px;padding:6px 12px;font-family:'Bricolage Grotesque';font-weight:900;transform:rotate(-2deg);box-shadow:3px 3px 0 #000;font-size:13px;transition:background .5s ease}
-.title{font-family:'Bricolage Grotesque';font-weight:900;line-height:.9;font-size:44px;margin-top:12px}
-.title .box{background:var(--main)!important;background-color:var(--main)!important;border:3.5px solid #000;display:inline-block;padding:2px 12px;transform:rotate(-2deg);box-shadow:5px 5px 0 #000;color:#000!important;transition:background .5s ease}
-.btn-jelajah{margin-top:16px;background:#000;color:#fff;border-radius:999px;padding:16px 22px;display:inline-flex;gap:10px;align-items:center;font-weight:900;cursor:pointer;box-shadow:4px 4px 0 #000;border:3px solid #000}
-.info-card{border:3.5px solid #000;border-radius:18px;padding:14px 16px;background:#fff;display:flex;justify-content:space-between;align-items:center;font-weight:800;box-shadow:5px 5px 0 #000;margin-bottom:12px;cursor:pointer;color:#000}
-.grid{padding:14px 12px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.p-card{border:3.5px solid #000;border-radius:22px;background:var(--main);padding:7px;box-shadow:6px 6px 0 #000;display:flex;flex-direction:column;cursor:pointer}
-.p-card:active{transform:scale(.96) translateY(3px)!important;box-shadow:2px 2px 0 #000!important}
-.p-card:hover{transform:translateY(-4px)}
-.p-img{position:relative;background:#fff;border:3px solid #000;border-radius:16px;overflow:hidden;height:150px;display:flex;align-items:center;justify-content:center}
-.p-img img{width:100%;height:100%;object-fit:cover}
-.p-badge{position:absolute;top:8px;left:8px;background:#FFE3C2;border:2px solid #000;border-radius:6px;padding:2px 7px;font-family:'Bricolage Grotesque';font-weight:900;font-size:8px;box-shadow:2px 2px 0 #000;z-index:2}
-.p-name{margin-top:10px;background:#fff;border:3px solid #000;border-radius:999px;padding:7px 10px;font-family:'Bricolage Grotesque';font-weight:900;font-size:11px;display:flex;gap:6px;align-items:center;box-shadow:3px 3px 0 #000;text-transform:uppercase}
-.p-desc{background:#FFFBE6;border:2.5px solid #000;border-radius:10px;padding:8px 10px;margin-top:8px;font-size:11px;color:#333;flex:1}
-.p-actions{margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:7px}
-.btn-pre{border:3px solid #000;background:#D9D7FF;border-radius:999px;padding:8px 4px;font-family:'Bricolage Grotesque';font-weight:900;font-size:11px;box-shadow:3px 3px 0 #000;cursor:pointer}
-.btn-buy{border:3px solid #000;background:#FF8A1A;border-radius:999px;padding:8px 4px;font-family:'Bricolage Grotesque';font-weight:900;font-size:11px;box-shadow:3px 3px 0 #000;cursor:pointer}
-.contact-title-box{margin:14px 12px;background:var(--main);border:3.5px solid #000;border-radius:20px;padding:16px;box-shadow:5px 5px 0 #000;transition:background .5s ease}
-.contact-title-box h1{font-family:'Bricolage Grotesque';font-weight:900;font-size:26px;margin:0;line-height:1}
-.contact-title-box p{margin:8px 0 0;font-size:13px;font-weight:600;color:#222;line-height:1.4}
-.card{margin:14px 12px;background:#fff;border:3.5px solid #000;border-radius:22px;padding:16px;box-shadow:6px 6px 0 #000}
-.card-icon{width:58px;height:58px;border:3px solid #000;border-radius:12px;display:flex;align-items:center;justify-content:center;box-shadow:3px 3px 0 #000}
-.card h2{font-family:'Bricolage Grotesque';font-weight:900;font-size:18px;margin:12px 0 6px}
-.card p{margin:0 0 14px;font-size:13px;color:#666;font-weight:600}
-.btn-contact{border:3.5px solid #000;border-radius:999px;padding:14px;font-family:'Bricolage Grotesque';font-weight:900;font-size:14px;box-shadow:4px 4px 0 #000;cursor:pointer;width:100%;text-align:center}
-.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:4px solid #000;display:flex;gap:8px;padding:8px;z-index:80}
-.nav button{flex:1;border:3.5px solid #000;border-radius:16px;padding:10px 2px;text-align:center;font-family:'Bricolage Grotesque';font-weight:900;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:4px;box-shadow:3px 3px 0 #000;background:#fff;cursor:pointer}
-.nav button.on{background:var(--main)}
-#menuBg{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:200;opacity:0;pointer-events:none;transition:opacity .45s ease}
-#menuBg.show{opacity:1;pointer-events:auto}
-/* FIX 2 - DRAWER BISA DI-SCROLL, DASHBOARD GAK KETUTUP LAGI */
-#menuDrawer{position:fixed;top:0;left:0;bottom:0;width:82%;max-width:360px;background:#fff;border-right:4px solid #000;z-index:201;transform:translateX(-105%);transition:transform .6s cubic-bezier(.22,1,.36,1);display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:20px}
-#menuDrawer.show{transform:translateX(0)}
-.menu-top{height:72px;min-height:72px;background:var(--main);border-bottom:4px solid #000;display:flex;justify-content:space-between;align-items:center;padding:0 14px;transition:background .5s ease;position:sticky;top:0;z-index:2}
-.menu-item{border:3.5px solid #000;border-radius:16px;padding:14px 16px;display:flex;gap:12px;align-items:center;font-weight:900;box-shadow:4px 4px 0 #000;margin:10px 12px 0;cursor:pointer;background:#fff}
-#pageTrans{position:fixed;inset:0;background:#fff;z-index:9999;opacity:0;pointer-events:none;transition:opacity .45s ease}
-#pageTrans.on{opacity:1}
-*{ -webkit-tap-highlight-color:transparent }
-@keyframes revealPop{0%{opacity:0;transform:scale(.97);filter:blur(6px)}100%{opacity:1;transform:scale(1);filter:blur(0)}}
-#splash{position:fixed;inset:0;background:var(--bg);background-image:linear-gradient(#0000000e 1px,transparent 1px),linear-gradient(90deg,#0000000e 1px,transparent 1px);background-size:26px 26px;z-index:99999;display:flex;align-items:flex-start;justify-content:center;padding:22px 14px;transition:opacity .6s ease, visibility .6s}
-#splash.hide{opacity:0;visibility:hidden;pointer-events:none}
-#splash .box{background:#FFFEF2;border:4px solid #000;border-radius:22px;padding:22px 16px;text-align:center;box-shadow:7px 7px 0 #000;width:100%;max-width:420px;animation:revealPop .6s cubic-bezier(.34,1.56,.64,1) both}
-#splash h2{font-family:'Bricolage Grotesque';font-weight:900;font-size:24px;margin:0;line-height:1.1}
-#splash p{margin:8px 0 0;color:#333;font-size:14px}
-.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,0.65);z-index:400;display:flex;align-items:center;justify-content:center;padding:14px;opacity:0;pointer-events:none;transition:opacity .3s ease}
-.modal-bg.show{opacity:1;pointer-events:auto}
-.modal{width:100%;max-width:390px;background:#fff;border:4px solid #000;border-radius:22px;box-shadow:8px 8px 0 #000;padding:16px;position:relative;transform:translateY(20px) scale(.96);transition:transform .45s cubic-bezier(.34,1.56,.64,1);max-height:90vh;overflow:auto}
-.modal-bg.show .modal{transform:translateY(0) scale(1)}
-.qris-price{font-family:'Bricolage Grotesque';font-weight:900;font-size:28px;color:#FF7A00;text-align:center;margin:8px 0 12px}
-.qris-box{border:3.5px solid #000;border-radius:20px;background:#fff;padding:8px;box-shadow:5px 5px 0 #000;overflow:hidden}
-.qris-box img{width:100%;display:block;border-radius:12px}
-.detail-box{margin-top:14px;border:3px solid #E6E6E6;border-radius:16px;background:#FFFEFE;padding:12px 14px}
-.detail-row{display:flex;justify-content:space-between;gap:10px;font-size:13px;margin-bottom:8px}
-.detail-row .k{color:#8A8A8A;font-weight:600}.detail-row .v{font-weight:800;text-align:right}.detail-row .v.orange{color:#FF7A00}
-.note-box{margin-top:12px;border:2px solid #E5DDFF;background:#F6F1FF;border-radius:14px;padding:10px 12px;display:flex;gap:8px;font-size:12px;line-height:1.4;color:#6B5A8A}
-.btn-tele{border:3.5px solid #000;background:#C8E6FF;border-radius:999px;padding:12px;font-family:'Bricolage Grotesque';font-weight:900;font-size:13px;box-shadow:4px 4px 0 #000;cursor:pointer;width:100%}
-.btn-wa{border:3.5px solid #000;background:#FFE3C2;border-radius:999px;padding:12px;font-family:'Bricolage Grotesque';font-weight:900;font-size:13px;box-shadow:4px 4px 0 #000;cursor:pointer;width:100%}
-.close-x{position:absolute;top:12px;right:12px;width:42px;height:42px;border:3px solid #000;border-radius:50%;background:#fff;box-shadow:3px 3px 0 #000;display:flex;align-items:center;justify-content:center;cursor:pointer}
-.price-label{font-family:'Bricolage Grotesque';font-weight:800;font-size:11px;color:#1A7A4A;margin-top:16px;margin-bottom:6px;letter-spacing:.8px}
-.price-row{border:2.5px solid #000;border-radius:14px;padding:12px;display:flex;justify-content:space-between;align-items:center;background:#fff;box-shadow:3px 3px 0 #000;margin-bottom:10px}
-.btn-bayar{border:3px solid #000;background:#FF8A1A;border-radius:999px;padding:8px 16px;font-family:'Bricolage Grotesque';font-weight:900;font-size:13px;box-shadow:3px 3px 0 #000;cursor:pointer}
-label{font-weight:900;font-size:13px;display:block;margin:14px 0 6px}
-input{width:100%;border:3px solid #000;border-radius:14px;padding:14px;font-size:15px;font-family:Inter;outline:none}
-.skeleton{background:linear-gradient(90deg,#FFEFA8 25%,#FFF8D6 50%,#FFEFA8 75%);background-size:200% 100%;animation:shimmer 1s infinite linear;border:3px solid #000;border-radius:14px;height:320px}
-@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
-.dap-select-wrap{position:relative;width:100%}
-.dap-select-btn{width:100%;padding:12px;border:2px solid #000;border-radius:14px;background:#fff;display:flex;justify-content:space-between;align-items:center;font-weight:800;font-family:'Bricolage Grotesque';cursor:pointer;background-image:radial-gradient(#00000014 1px, transparent 1px);background-size:12px 12px;box-shadow:3px 3px 0 #000}
-.dap-select-list{position:absolute;top:calc(100% + 8px);left:0;right:0;z-index:99;background:#fff;border:2px solid #000;border-radius:16px;overflow:hidden;background-image:radial-gradient(#00000012 1px, transparent 1px);background-size:12px 12px;box-shadow:4px 4px 0 #000;max-height:0;opacity:0;transform:scaleY(.9) translateY(-6px);transform-origin:top;transition:max-height .35s ease, opacity .25s ease, transform .35s cubic-bezier(.2,.9,.3,1.2);pointer-events:none}
-.dap-select-wrap.open .dap-select-list{max-height:300px;opacity:1;transform:scaleY(1) translateY(0);pointer-events:auto;overflow-y:auto}
-.dap-opt{padding:13px 14px;font-weight:800;font-family:'Bricolage Grotesque';border-bottom:1px dashed #00000030;cursor:pointer;display:flex;justify-content:space-between}
-.dap-opt:last-child{border-bottom:none}
-.dap-opt:hover,.dap-opt.active{background:#FFE600}
-.dap-opt .dot{width:18px;height:18px;border:2px solid #000;border-radius:50%}
-.dap-opt.active .dot{background:#FFE600;box-shadow:inset 0 0 0 4px #fff}
-.dap-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:999;display:none;align-items:flex-end;justify-content:center;padding:12px}
-.dap-overlay.show{display:flex}
-.dap-modal{width:100%;max-width:480px;background:#fff;border:2px solid #000;border-radius:22px;background-image:radial-gradient(#00000012 1px, transparent 1px);background-size:14px 14px;box-shadow:5px 5px 0 #000;padding:20px;transform:translateY(40px) scale(.95);opacity:0;transition:all .35s cubic-bezier(.2,.9,.3,1.2)}
-.dap-overlay.show .dap-modal{transform:translateY(0) scale(1);opacity:1}
-.dap-modal h3{font-family:'Bricolage Grotesque';font-weight:900;font-size:22px;margin:0}
-.dap-modal p{color:#444;font-size:14px;line-height:1.5}
-.dap-btn{width:100%;padding:13px;border:2px solid #000;border-radius:14px;font-weight:900;font-family:'Bricolage Grotesque';cursor:pointer;box-shadow:3px 3px 0 #000}
-#themeBg{position:fixed;inset:0;z-index:500;opacity:0;pointer-events:none;transition:opacity .3s ease}
-#themeBg.show{opacity:1;pointer-events:auto}
-#themePop{position:fixed;top:72px;right:10px;z-index:501;width:220px;background:#fff;border:3.5px solid #000;border-radius:18px;box-shadow:6px 6px 0 #000;padding:12px;transform-origin:top right;transform:scale(.5) translateY(-10px) rotate(2deg);opacity:0;pointer-events:none;transition:transform .45s cubic-bezier(.34,1.56,.64,1), opacity .3s ease}
-#themePop.show{transform:scale(1) translateY(0) rotate(0deg);opacity:1;pointer-events:auto}
-#themePop h4{font-family:'Bricolage Grotesque';font-weight:900;font-size:13px;margin:0 0 10px;letter-spacing:.5px}
-.theme-pill{width:100%;border:3px solid #000;border-radius:999px;padding:9px 10px;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;font-family:'Bricolage Grotesque';font-weight:900;font-size:12px;cursor:pointer;box-shadow:3px 3px 0 #000;background:#fff}
-.theme-pill:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #000}
-.theme-pill .left{display:flex;align-items:center;gap:8px}
-.theme-dot{width:18px;height:18px;border-radius:50%;border:2.5px solid #000}
-.theme-pill.active{outline:3px solid #000;outline-offset:1px}
-.theme-pill .aktif{font-size:9px;background:#000;color:#fff;padding:3px 7px;border-radius:999px}
-</style>
-</head>
-<body>
-<div id="splash"><div class="box"><h2>Menghubungkan layanan...</h2><p>Memuat katalog dan konten dari server.</p></div></div>
-<div id="pageTrans"></div>
-<div class="header">
-<div class="btn-dap" onclick="openMenu()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="3"><path d="M4 6 H20 M4 12 H20 M4 18 H20"/></svg> DAP ORDER</div>
-<div class="btn-theme" onclick="toggleThemePop(event)" title="Ganti Warna Tema">
-<svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M12 3C7 3 3 7 3 12C3 15.5 5 18.5 8 20C8.8 20.4 9.5 19.8 9.2 19C9 18.4 8.8 17.8 9.2 17.2C9.6 16.6 10.4 16.5 11 16.8C11.6 17.1 12.4 17 12.8 16.4C13.2 15.8 12.9 15 12.3 14.7C11.5 14.3 11.2 13.3 11.7 12.6C12.2 11.9 13.2 11.8 13.9 12.3C14.8 12.9 16 12.4 16.3 11.4C16.6 10.4 16 9.3 15 9C13.9 8.7 13.4 7.4 14 6.5C14.6 5.6 15.8 5.5 16.5 6.2C17.5 7.2 19 6.5 19 5.2C19 4 17 3 12 3Z" fill="#FFDE59" stroke="black" stroke-width="2" stroke-linejoin="round"/><circle cx="7.5" cy="10.5" r="1.3" fill="#FF3B30"/><circle cx="10" cy="7" r="1.3" fill="#7AC7FF"/><circle cx="14" cy="7.5" r="1.3" fill="#8AFF8A"/><circle cx="8" cy="14.5" r="1.1" fill="#B388FF"/></svg>
-</div>
-</div>
-<div id="themeBg" onclick="closeThemePop()"></div>
-<div id="themePop">
-<h4>🎨 PILIH WARNA TEMA</h4>
-<button class="theme-pill" data-color="#FFDE59" data-name="Kuning" onclick="pickTheme('#FFDE59','Kuning',this)"><span class="left"><span class="theme-dot" style="background:#FFDE59"></span>Kuning (Bold)</span><span class="aktif">AKTIF</span></button>
-<button class="theme-pill" data-color="#FF6B6B" data-name="Merah" onclick="pickTheme('#FF6B6B','Merah',this)"><span class="left"><span class="theme-dot" style="background:#FF6B6B"></span>Merah (Coral)</span><span class="aktif" style="display:none">AKTIF</span></button>
-<button class="theme-pill" data-color="#B388FF" data-name="Ungu" onclick="pickTheme('#B388FF','Ungu',this)"><span class="left"><span class="theme-dot" style="background:#B388FF"></span>Ungu (Violet)</span><span class="aktif" style="display:none">AKTIF</span></button>
-<button class="theme-pill" data-color="#8AFF8A" data-name="Hijau" onclick="pickTheme('#8AFF8A','Hijau',this)"><span class="left"><span class="theme-dot" style="background:#8AFF8A"></span>Hijau (Lime)</span><span class="aktif" style="display:none">AKTIF</span></button>
-<button class="theme-pill" data-color="#7AC7FF" data-name="Biru" onclick="pickTheme('#7AC7FF','Biru',this)"><span class="left"><span class="theme-dot" style="background:#7AC7FF"></span>Biru (Cyber)</span><span class="aktif" style="display:none">AKTIF</span></button>
-<div style="font-size:10px;color:#888;font-weight:700;text-align:center;margin-top:2px">Tema tersimpan otomatis</div>
-</div>
-<div id="page-home" class="page active">
-<div style="padding:18px 14px">
-<div class="tag">● PRODUCT & TESTIMONI</div>
-<div class="title">BERBAGAI<br><span class="box">PRODUCT</span><br>APLIKASI<br>BUG X RAT</div>
-<div style="margin-top:10px;color:#333">Saya Dappak menjual berbagai produk aplikasi bug untuk exploitasi WhatsApp dan mengirim serangan RAT (Remote Access Trojan), untuk melakukan penyadapan informasi dan data pada ponsel target. menyediakan aplikasi dengan kualitas terbaik, update rutin, dan layanan fast respon. Saya Dappak juga sudah melakukan Ribuan Transaksi amanah & Legal.</div>
-<div class="btn-jelajah" onclick="goPage('produk')">JELAJAHI PRODUCT <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><path d="M5 12 H19 M12 5 L19 12 L12 19"/></svg></div>
-</div>
-<div style="background:#C9F1DF;background-image:radial-gradient(#00000022 1px, transparent 1px);background-size:14px 14px;border-top:4px solid #000;padding:14px">
-<div class="tag">● DAP OFFICIALLY</div>
-<p style="font-weight:700;line-height:1.4;margin-top:12px">Tempat menjelajahi produk digital. Periksa informasi produk dan ketentuan sebelum melakukan transaksi.</p>
-<div style="margin-top:8px">© 2026 Dap Officially. Hak cipta dilindungi.</div>
-<div style="margin-top:18px"><div style="border:3.5px solid #000;display:inline-block;padding:8px 14px;font-weight:900;background:#B7E6CC;box-shadow:4px 4px 0 #000">INFORMASI</div>
-<div style="margin-top:12px">
-<div class="info-card" onclick="goPage('produk')"><span>Jelajahi Product</span><span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.5"><path d="M7 17 L17 7 M7 7 H17 V17"/></svg></span></div>
-<div class="info-card" style="background:#C2E6FF" onclick="goPage('tutorial')"><span>Tutorial Membeli</span><span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.5"><path d="M5 12 H19 M12 5 L19 12 L12 19"/></svg></span></div>
-<div class="info-card" style="background:#FFDD00 !important; background-color:#FFDD00 !important;" onclick="goPage('aturan')"><span>Aturan Jual Beli</span><span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.5"><path d="M5 12 H19 M12 5 L19 12 L12 19"/></svg></span></div>
-<div>Product Digital • Baca Detail Sebelum Membeli..</div>
-</div></div></div>
-</div>
-<div id="page-tutorial" class="page">
-<div style="padding:20px 15px; font-family:'Inter',sans-serif;">
-  <div style="background:#FFDD00 !important; background-color:#FFDD00 !important; color:#000; border:3px solid #000; border-radius:16px; padding:18px;">
-    <div style="display:inline-block; background:#000; color:#fff; font-size:12px; font-weight:800; letter-spacing:1px; padding:6px 12px; border-radius:6px; margin-bottom:12px;">DAP OFFICIALLY • PANDUAN PEMBELI</div>
-    <h2 style="margin:0;">TUTORIAL BELI</h2>
-    <p>Ikuti langkah berikut untuk memilih produk, menyelesaikan pembayaran, dan menghubungi admin.</p>
-  </div>
-  <div style="background:#fff; border:3.5px solid #000; border-radius:15px; padding:18px; box-shadow:5px 5px 0 #000; margin-bottom:15px; margin-top:15px;">
-    <h3 style="margin:0 0 15px; font-size:19px; font-weight:900; color:#000;">Langkah Pembelian</h3>
-    <div style="font-size:14px; line-height:1.6; color:#000;">
-      <p style="margin:0 0 14px;"><span style="color:#2B4EFF; font-weight:900;">1.</span> <b>Buka halaman Product.</b> Pilih produk yang ingin dibeli dari katalog.</p>
-      <p style="margin:0 0 14px;"><span style="color:#2B4EFF; font-weight:900;">2.</span> <b>Periksa detail produk.</b> Baca deskripsi dan tekan Preview jika tersedia agar kamu memahami produk sebelum membeli.</p>
-      <p style="margin:0 0 14px;"><span style="color:#2B4EFF; font-weight:900;">3.</span> <b>Tekan Buying.</b> Pilih masa aktif atau role yang tersedia, lalu pilih durasi yang dibutuhkan. Untuk paket harian, pastikan jumlah hari dan total harga sudah benar.</p>
-      <p style="margin:0 0 14px;"><span style="color:#2B4EFF; font-weight:900;">4.</span> <b>Periksa pesanan.</b> Pastikan nama produk, masa aktif, dan nominal yang ditampilkan sesuai pilihanmu sebelum melanjutkan.</p>
-      <p style="margin:0 0 14px;"><span style="color:#2B4EFF; font-weight:900;">5.</span> <b>Lakukan pembayaran.</b> Ikuti petunjuk pembayaran QRIS yang muncul. Pastikan nominal pembayaran sesuai dengan pesanan.</p>
-      <p style="margin:0 0 14px;"><span style="color:#2B4EFF; font-weight:900;">6.</span> <b>Hubungi admin setelah transfer.</b> Tekan tombol WhatsApp atau Telegram pada instruksi pembayaran dan kirim bukti pembayaran beserta detail pesanan.</p>
-      <p style="margin:0;"><span style="color:#2B4EFF; font-weight:900;">7.</span> <b>Tunggu konfirmasi.</b> Produk akan diproses setelah pembayaran diperiksa oleh admin. Simpan bukti transaksi sampai pesanan selesai.</p>
-    </div>
-  </div>
-  <div style="background:#CFF0D9; border:3.5px solid #000; border-radius:15px; padding:15px 18px; box-shadow:5px 5px 0 #000; font-size:14px; font-weight:600; line-height:1.5; color:#000; margin-bottom:15px;">
-    Tips: Jika ada detail yang belum jelas, tanyakan kepada admin sebelum membayar. Jangan bagikan kata sandi atau kode OTP.
-  </div>
-  <div onclick="goPage('produk')" style="display:inline-block; background:#000; color:#fff; border:3px solid #000; border-radius:12px; padding:12px 18px; font-weight:900; cursor:pointer; box-shadow:4px 4px 0 #000;">→ Mulai Belanja</div>
-</div>
-</div>
-<div id="page-aturan" class="page">
-<div style="padding:20px 15px; font-family:'Inter',sans-serif;">
-  <div style="background:#FFDD00 !important; background-color:#FFDD00 !important; color:#000; border:3px solid #000; border-radius:16px; padding:18px;">
-    <div style="display:inline-block; background:#000; color:#fff; font-size:12px; font-weight:800; letter-spacing:1px; padding:6px 12px; border-radius:6px; margin-bottom:12px;">DAP OFFICIALLY • INFORMASI PEMBELI</div>
-    <h2 style="margin:0;">ATURAN JUAL BELI</h2>
-    <p>Mohon baca ketentuan berikut sebelum melakukan pemesanan agar transaksi lebih jelas dan nyaman bagi pembeli maupun pengelola.</p>
-  </div>
-  <div style="background:#fff; border:3.5px solid #000; border-radius:15px; padding:18px; box-shadow:5px 5px 0 #000; margin-bottom:15px; margin-top:15px;">
-    <h3 style="margin:0 0 15px; font-size:19px; font-weight:900; color:#000;">Ketentuan Transaksi</h3>
-    <div style="font-size:14px; line-height:1.6; color:#000;">
-      <p style="margin:0 0 14px;"><span style="color:#2B4EFF; font-weight:900;">1.</span> <b>Periksa produk sebelum membeli.</b> Baca nama, deskripsi, fitur, persyaratan, dan informasi lain pada halaman produk. Jika ada yang belum jelas, tanyakan kepada admin sebelum membayar.</p>
-      <p style="margin:0 0 14px;"><span style="color:#2B4EFF; font-weight:900;">2.</span> <b>Pilih role dan masa aktif dengan teliti.</b> Pastikan pilihan seperti harian, mingguan, bulanan, atau permanen sesuai kebutuhan. Untuk durasi harian, periksa jumlah hari dan total harga yang ditampilkan.</p>
-      <p style="margin:0 0 14px;"><span style="color:#2B4EFF; font-weight:900;">3.</span> <b>Pastikan nominal pembayaran benar.</b> Cocokkan nominal dan detail pesanan pada halaman pembayaran sebelum memindai QRIS atau melakukan transfer.</p>
-      <p style="margin:0 0 14px;"><span style="color:#2B4EFF; font-weight:900;">4.</span> <b>Simpan bukti pembayaran.</b> Setelah transfer, hubungi admin melalui tombol WhatsApp atau Telegram yang tersedia dan sertakan bukti pembayaran serta informasi pesanan yang diperlukan.</p>
-      <p style="margin:0 0 14px;"><span style="color:#2B4EFF; font-weight:900;">5.</span> <b>Tunggu verifikasi admin.</b> Tampilan QR atau bukti transfer saja bukan konfirmasi bahwa pembayaran telah diterima. Produk diberikan setelah pembayaran diperiksa dan dikonfirmasi oleh admin.</p>
-      <p style="margin:0 0 14px;"><span style="color:#2B4EFF; font-weight:900;">6.</span> <b>Jangan membagikan informasi sensitif.</b> Jangan kirim kata sandi akun pribadi, kode OTP, atau informasi keamanan yang tidak diperlukan untuk menyelesaikan pesanan.</p>
-      <p style="margin:0 0 14px;"><span style="color:#2B4EFF; font-weight:900;">7.</span> <b>Pengiriman produk digital.</b> Periksa instruksi dan informasi aktivasi yang diberikan saat produk dikirim. Hubungi admin jika ada kendala yang berkaitan dengan pesanan.</p>
-      <p style="margin:0 0 14px;"><span style="color:#2B4EFF; font-weight:900;">8.</span> <b>Pembatalan dan pengembalian dana.</b> Karena produk digital dapat dikirim atau diaktifkan segera, pastikan pesanan sebelum membayar. Permintaan pembatalan atau pengembalian akan ditinjau berdasarkan status pesanan, kesepakatan dengan admin, dan ketentuan hukum yang berlaku.</p>
-      <p style="margin:0 0 14px;"><span style="color:#2B4EFF; font-weight:900;">9.</span> <b>Gunakan produk secara bertanggung jawab.</b> Patuhi hukum dan ketentuan layanan dari aplikasi atau platform terkait. Jangan gunakan produk untuk merugikan orang lain atau mengakses akun maupun sistem tanpa izin.</p>
-      <p style="margin:0;"><span style="color:#2B4EFF; font-weight:900;">10.</span> <b>Hubungi admin jika ada masalah.</b> Sampaikan kendala dengan bahasa yang jelas dan sertakan nomor atau detail pesanan serta bukti yang relevan. Jangan melakukan pembayaran ulang sebelum mendapat arahan.</p>
-    </div>
-  </div>
-  <div style="background:#C2E6FF; border:3.5px solid #000; border-radius:15px; padding:15px 18px; box-shadow:5px 5px 0 #000; font-size:14px; font-weight:600; line-height:1.5; color:#000; margin-bottom:15px;">
-    Catatan: Ketentuan ini merupakan panduan transaksi umum. Hak konsumen yang berlaku menurut peraturan perundang-undangan tetap dihormati.
-  </div>
-  <div onclick="goPage('home')" style="display:inline-block; background:#000; color:#fff; border:3px solid #000; border-radius:12px; padding:12px 18px; font-weight:900; cursor:pointer; box-shadow:4px 4px 0 #000;">← Kembali ke Home</div>
-</div>
-</div>
-<div id="page-produk" class="page">
-<div class="grid" id="grid"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
-</div>
-<div id="page-testi" class="page">
-<div style="margin:16px 12px"><div class="tag">TESTIMONI PELANGGAN</div><h1 style="font-family:'Bricolage Grotesque';font-weight:900;font-size:32px;line-height:.95;margin:12px 0 0">BUKTI<br>TRANSAKSI<br>ORDERAN</h1></div>
-<div class="card"><b>WAFP</b><p>Order NeXsuS Infinity Full Update, admin ramah, apk nya gacor, ke urus, amanah lagi gacor lah pokoknya Dappak.</p><span style="font-size:12px;color:#888">Produk: NeXsuS Infinity FULL UPDATE- Rp 35.000</span></div>
-<div class="card"><b>Rehan</b><p>Order NeXsuS Infinity Owner (Diskon), admin fast respon di WA, dikasih tutorial, Di urus, Gacor dah cukk</p><span style="font-size:12px;color:#888">Produk: NeXsuS Infinity Owner (Diskon) - Rp 30.000</span></div>
-<div class="card"><b>Dika</b><p>Order NeXsuS Infinity Full Update, gak pernah gagal, Amanah, gacor. langganan, gacor semua apk nya</p><span style="font-size:12px;color:#888">Produk: NeXsuS Infinity - Rp 35.000</span></div>
-</div>
-<div id="page-contact" class="page">
-<div class="contact-title-box"><h1>HUBUNGI DAP ORDER</h1><p>Pilih kanal kontak resmi di bawah ini. Setiap tombol langsung membuka tautan yang diatur pengelola.</p></div>
-<div class="card">
-<div class="card-icon" style="background:#FFE2C8"><svg width="28" height="28" viewBox="0 0 24 24" fill="black"><path d="M19.05 4.91A9.82 9.82 0 0 0 12 2C6.48 2 2 6.48 2 12a9.9 9.9 0 0 0 1.33 5L2 22l5.2-1.34A9.93 9.93 0 0 0 12 22c5.52 0 10-4.48 10-10 0-2.67-1.04-5.19-2.95-7.09zM12 20c-1.41 0-2.77-.38-3.95-1.08l-.28-.17-3.08.8.81-3-.18-.29A8 8 0 0 1 12 4a8 8 0 0 1 8 8 8 8 0 0 1-8 8zm4.37-5.89c-.24-.12-1.42-.7-1.64-.78-.22-.08-.38-.12-.54.12-.16.24-.62.78-.76.94-.14.16-.28.18-.52.06-.24-.12-1.01-.37-1.93-1.19-.71-.64-1.19-1.42-1.33-1.66-.14-.24-.02-.37.1-.49.1-.1.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.2-.46-.4-.4-.54-.4h-.46c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.69 2.58 4.1 3.62.57.25 1.02.4 1.37.51.57.18 1.09.16 1.5.1.46-.07 1.42-.58 1.62-1.14.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28z"/></svg></div>
-<h2>WHATSAPP</h2><p>Chat langsung dengan admin.</p>
-<button class="btn-contact" style="background:#FFE2C8" onclick="window.open('https://wa.me/6283879195047','_blank')">BUKA WHATSAPP</button>
-</div>
-<div class="card">
-<div class="card-icon" style="background:#C9E6FF"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 L11 13"/><path d="M22 2 L15 22 L11 13 L2 9 L22 2 Z"/></svg></div>
-<h2>TELEGRAM</h2><p>Hubungi admin melalui Telegram.</p>
-<button class="btn-contact" style="background:#C9E6FF" onclick="window.open('https://t.me/Dappak_Reals1','_blank')">BUKA TELEGRAM</button>
-</div>
-<div class="card">
-<div class="card-icon" style="background:#FFDE59"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2" fill="black"/><path d="M12 2 A10 10 0 0 1 22 12"/><path d="M12 5 A7 7 0 0 1 19 12"/></svg></div>
-<h2>CHANNEL WHATSAPP</h2><p>Lihat pengumuman dan update terbaru.</p>
-<button class="btn-contact" style="background:#FFDE59" onclick="window.open('https://whatsapp.com/channel/0029VbCB5trEawdx1ISPWd2a','_blank')">BUKA CHANNEL</button>
-</div>
-</div>
-<div id="page-login" class="page">
-<div class="card" style="margin:16px 12px">
-<div style="width:64px;height:64px;margin:0 auto;background:var(--main);border:3.5px solid #000;border-radius:16px;display:flex;align-items:center;justify-content:center;box-shadow:4px 4px 0 #000"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.3"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11 V7 A5 5 0 0 1 17 7 V11"/><circle cx="12" cy="16" r="1.5" fill="black"/></svg></div>
-<h1 style="font-family:'Bricolage Grotesque';font-weight:900;text-align:center;font-size:30px;margin:14px 0 4px">LOGIN ADMIN</h1>
-<p style="text-align:center;color:#666;margin:0;font-size:13px">Masuk untuk mengelola toko</p>
-<div style="background:#FFE3C2;border:3px solid #000;border-radius:14px;padding:12px;font-size:13px;line-height:1.5;margin-top:14px"><b>Akses khusus administrator.</b><br>Gunakan akun admin yang dikonfigurasi pada server. Kredensial tidak disediakan di halaman publik.</div>
-<label>USERNAME</label><input id="u" placeholder="Masukkan username">
-<label>PASSWORD</label><input id="p" type="password" placeholder="Masukkan password">
-<button class="btn-contact" style="background:#FF8A1A;margin-top:18px" onclick="doLogin()">MASUK KE DASHBOARD ADMIN</button>
-<p id="err" style="display:none;color:#D00;font-weight:800;font-size:13px;text-align:center;margin-top:10px">Username atau Password Tidak Valid!</p>
-</div>
-</div>
-<div id="page-admin" class="page">
-<div style="margin:14px 12px"><h1 style="font-family:'Bricolage Grotesque';font-weight:900;font-size:28px;margin:0">DASHBOARD ADMIN</h1><p style="margin:6px 0 0;color:#555">Halo, Admin. Kelola produk, testi & kontak dari sini.</p></div>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 12px"><div class="card" style="margin:0"><div style="font-size:12px;color:#888;font-weight:800">TOTAL PRODUK</div><b style="font-family:'Bricolage Grotesque';font-size:26px" id="totalProduk">7</b><div style="font-size:12px">Produk Aktif</div></div><div class="card" style="margin:0;background:#C9F1DF"><div style="font-size:12px;color:#555;font-weight:800">DATABASE</div><b style="font-size:18px">Terhubung</b><div style="font-size:12px">DAP ORDER</div></div></div>
-<div class="card"><h3 style="font-family:'Bricolage Grotesque';margin:0">AGENT MANAJEMEN</h3><p style="color:#666;font-size:13px">Kelola produk & testi. Data tersimpan di browser untuk demo ini.</p>
-<label>NAMA PRODUK BARU</label><input id="newName" placeholder="Contoh: Nama Produk Baru">
-<label>HARGA</label><input id="newPrice" placeholder="Contoh: Rp 50.000">
-<label>PILIH ROLE</label>
-<div class="dap-select-wrap" id="newRoleWrap"><div class="dap-select-btn"><span>-- Pilih Role --</span><b>▼</b></div><div class="dap-select-list"></div></div>
-<button class="btn-contact" style="background:var(--main);margin-top:14px" onclick="addProduct()">TAMBAH PRODUK (DEMO)</button>
-<div id="listProduk" style="margin-top:12px;font-size:13px"></div>
-<div style="border-top:2px dashed #000;margin-top:18px;padding-top:14px">
-<h3 style="font-family:'Bricolage Grotesque';margin:0">HAPUS PRODUK</h3>
-<p style="color:#666;font-size:13px;margin:4px 0 10px">Pilih produk & role yang mau dihapus.</p>
-<label>PILIH PRODUK YANG MAU DIHAPUS</label>
-<div class="dap-select-wrap" id="delProductWrap"><div class="dap-select-btn"><span>-- Pilih Produk --</span><b>▼</b></div><div class="dap-select-list"></div></div>
-<label>PILIH ROLE YANG MAU DIHAPUS</label>
-<div class="dap-select-wrap" id="delRoleWrap"><div class="dap-select-btn"><span>-- Pilih Role --</span><b>▼</b></div><div class="dap-select-list"></div></div>
-<button class="btn-contact" style="background:#ff3b30;color:#fff;margin-top:10px" onclick="deleteProduct()">HAPUS PRODUK</button>
-</div>
-<button class="btn-contact" style="background:#FFE3C2;margin-top:14px" onclick="goPage('produk')">LIHAT KATALOG</button>
-<button class="btn-contact" style="background:#FF8A1A;color:#fff;margin-top:10px" onclick="logout()">LOGOUT</button>
-</div>
-</div>
-<div id="menuBg" onclick="closeMenu()"></div>
-<div id="menuDrawer">
-<div class="menu-top"><div><div style="font-family:'Bricolage Grotesque';font-weight:900;font-size:20px">MENU UTAMA</div><div style="font-size:12px;font-weight:700">Eksplorasi Product, Testi & Layanan DAP ORDER</div></div><div class="btn-theme" onclick="closeMenu()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="3"><path d="M6 6 L18 18 M18 6 L6 18"/></svg></div></div>
-<div style="margin:12px 12px 0;font-size:11px;letter-spacing:1px;color:#888;font-weight:800">HALAMAN UTAMA</div>
-<div class="menu-item" onclick="goPage('home')">Beranda</div>
-<div class="menu-item" onclick="goPage('produk')">Katalog Produk</div>
-<div class="menu-item" onclick="goPage('testi')">Testimoni</div>
-<div class="menu-item" onclick="goPage('contact')">Kontak Kami</div>
-<div style="margin:18px 12px 0;font-size:11px;letter-spacing:1px;color:#888;font-weight:800">AREA MANAJEMEN</div>
-<div class="menu-item" style="background:var(--main)" onclick="goPage('login')">Dashboard Admin</div>
-<div style="margin-top:auto;padding:14px;border-top:3px solid #eee;display:flex;justify-content:space-between;align-items:center"><span style="font-size:12px;font-weight:800">SISTEM DATABASE:</span><span style="background:#FFEBC2;border:2px solid #000;border-radius:8px;padding:4px 8px;font-size:11px;font-weight:800">Terhubung</span></div>
-<div style="padding:0 14px 14px;font-size:12px;color:#888">© DAP ORDER</div>
-</div>
-<div class="nav">
-<button id="nav-home" class="on" onclick="goPage('home')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9 L12 2 L21 9 V20 A2 2 0 0 1 19 22 H5 A2 2 0 0 1 3 20 Z"/><path d="M9 22 V12 H15 V22"/></svg>HOME</button>
-<button id="nav-produk" onclick="goPage('produk')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1.5" fill="black"/><circle cx="19" cy="21" r="1.5" fill="black"/><path d="M2 2 H4 L6 14 H20 L22 6 H6"/></svg>PRODUCT</button>
-<button id="nav-testi" onclick="goPage('testi')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.3"><path d="M14 2 H6 A2 2 0 0 0 4 4 V20 A2 2 0 0 0 6 22 H18 A2 2 0 0 0 20 20 V8 Z"/><path d="M14 2 V8 H20"/><path d="M8 13 H16"/><path d="M8 17 H12"/></svg>TESTI</button>
-<button id="nav-contact" onclick="goPage('contact')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92 V20.5 A2.5 2.5 0 0 1 20.5 23 C10.5 23 2.5 15 2.5 5 A2.5 2.5 0 0 1 5 2.5 H8.58 A2 2 0 0 1 10.48 3.96 L12 8 A2 2 0 0 1 11.1 10.2 L9 12.3 A16 16 0 0 0 12.7 16 L14.8 13.9 A2 2 0 0 1 17 13 L21 14.5 A2 2 0 0 1 22 16.92 Z"/></svg>CONTACT</button>
-</div>
-<div id="buyingModal" class="modal-bg" onclick="closeBuying()"><div class="modal" onclick="event.stopPropagation()"><div style="font-weight:800;font-size:11px;color:#8A4A16;letter-spacing:.8px">PRICE LIST</div><div id="buyingTitle" style="font-family:'Bricolage Grotesque';font-weight:900;font-size:20px;margin-top:4px">PRODUCT</div><div class="close-x" onclick="closeBuying()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="3"><path d="M6 6 L18 18 M18 6 L6 18"/></svg></div><div id="buyingList"></div></div></div>
-<div id="paymentModal" class="modal-bg" onclick="closePayment()"><div class="modal" onclick="event.stopPropagation()" style="background:#FFFBFF;padding:14px">
-<div style="display:flex;justify-content:space-between;align-items:center"><div style="font-family:'Bricolage Grotesque';font-weight:900;font-size:20px">Pembayaran QRIS</div><div class="close-x" style="position:relative;top:0;right:0;background:#E9E9F1" onclick="closePayment()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="3"><path d="M6 6 L18 18 M18 6 L6 18"/></svg></div></div>
-<div id="payPrice" class="qris-price">Rp 50.000</div>
-<div class="qris-box"><img src="qris.png" onerror="this.src='https://via.placeholder.com/400x400/FFFFFF/000000?text=QRIS'"></div>
-<div class="detail-box"><div style="font-family:'Bricolage Grotesque';font-weight:900;font-size:12px;border-bottom:2px solid #EDEDED;padding-bottom:8px;margin-bottom:10px">DETAIL PESANAN</div>
-<div class="detail-row"><span class="k">Barang</span><span class="v" id="dBarang">DarkVerse FULL UPDATE</span></div>
-<div class="detail-row"><span class="k">Paket</span><span class="v" id="dRole">FULL UPDATE</span></div>
-<div class="detail-row"><span class="k">Masa aktif</span><span class="v" id="dMasa">Permanen</span></div>
-<div class="detail-row"><span class="k">Harga</span><span class="v orange" id="dHarga">Rp 50.000</span></div>
-<div class="detail-row"><span class="k">Hari/Tanggal</span><span class="v" id="dTanggal">-</span></div></div>
-<div class="note-box"><span>!</span><span>Setelah transfer, silahkan hubungi admin dengan menekan tombol dibawah ini untuk mendapatkan produk.</span></div>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px"><button class="btn-tele" onclick="goTelegram()">TELEGRAM</button><button class="btn-wa" onclick="goWhatsapp()">WHATSAPP</button></div>
-</div></div>
+<title>VarrOrder</title>
 <script>
-let curMain=localStorage.getItem('main')||localStorage.getItem('dap_theme'); if(curMain){document.documentElement.style.setProperty('--main',curMain)}
-function openMenu(){document.getElementById('menuDrawer').classList.add('show');document.getElementById('menuBg').classList.add('show')}
-function closeMenu(){document.getElementById('menuDrawer').classList.remove('show');document.getElementById('menuBg').classList.remove('show')}
-function toggleThemePop(e){if(e) e.stopPropagation();let p=document.getElementById('themePop'),b=document.getElementById('themeBg');let open=p.classList.contains('show');if(open){p.classList.remove('show');b.classList.remove('show')}else{p.classList.add('show');b.classList.add('show');syncThemeUI()}}
-function closeThemePop(){document.getElementById('themePop').classList.remove('show');document.getElementById('themeBg').classList.remove('show')}
-/* FIX 4 - SIMPAN DI 2 KEY BIAR GAK KE-RESET */
-function pickTheme(color,name,el){document.documentElement.style.setProperty('--main',color);try{localStorage.setItem('main',color);localStorage.setItem('dap_theme',color);localStorage.setItem('main_name',name)}catch(e){}document.querySelectorAll('.theme-pill').forEach(btn=>{btn.classList.remove('active');btn.querySelector('.aktif').style.display='none'});if(el){el.classList.add('active');el.querySelector('.aktif').style.display='inline-block'}setTimeout(closeThemePop,180)}
-function syncThemeUI(){let cur=getComputedStyle(document.documentElement).getPropertyValue('--main').trim();document.querySelectorAll('.theme-pill').forEach(btn=>{let c=btn.dataset.color;let is=(c.toLowerCase()===cur.toLowerCase());btn.classList.toggle('active',is);btn.querySelector('.aktif').style.display=is?'inline-block':'none'})}
-document.addEventListener('click',function(e){let p=document.getElementById('themePop');if(p.classList.contains('show') && !p.contains(e.target)){closeThemePop()}});
-document.addEventListener('pointerdown',function(e){let t=e.target.closest('button,.btn-dap,.btn-theme,.btn-jelajah,.info-card,.menu-item,.p-card');if(!t) return;let r=t.getBoundingClientRect();let s=Math.max(r.width,r.height);let rip=document.createElement('span');rip.className='ripple';rip.style.width=rip.style.height=s+'px';rip.style.left=(e.clientX-r.left-s/2)+'px';rip.style.top=(e.clientY-r.top-s/2)+'px';t.appendChild(rip);setTimeout(()=>rip.remove(),650);if(navigator.vibrate) navigator.vibrate(8)});
-function applyStagger(pageEl){if(!pageEl) return;let els=[];pageEl.querySelectorAll(':scope > *').forEach(c=>els.push(c));pageEl.querySelectorAll('.grid .p-card, .card, .info-card').forEach(c=>{if(!els.includes(c)) els.push(c)});els.forEach((el,i)=>{el.style.animation='none';void el.offsetWidth;el.style.animation='';el.style.animationDelay=(i*0.08)+'s'})}
-function initScrollReveal(){let io=new IntersectionObserver((es)=>{es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in-view');io.unobserve(en.target)}})},{threshold:.12});document.querySelectorAll('.card,.p-card,.info-card').forEach(el=>{el.classList.add('scroll-reveal');io.observe(el)})}
-let navLock=false;
-function goPage(name){
-  if(navLock) return; navLock=true;
-  let t=document.getElementById('pageTrans'); t.classList.add('on'); closeMenu(); closeThemePop();
-  setTimeout(()=>{
-    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-    let pg=document.getElementById('page-'+name); pg.classList.add('active');
-    document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('on'));
-    let navBtn=document.getElementById('nav-'+name); if(navBtn) navBtn.classList.add('on');
-    window.scrollTo({top:0,behavior:'smooth'});
-    applyStagger(pg); initScrollReveal();
-    t.classList.remove('on'); navLock=false;
-  },450);
-}
-if(!sessionStorage.getItem('dap_splash')){ setTimeout(()=>{document.getElementById('splash').classList.add('hide'); sessionStorage.setItem('dap_splash','1')},1800) } else { document.getElementById('splash').style.display='none' }
-const products=[
-  {id:"DARKVERSE [OFFLINE UPDATE]", img:"darkverse.jpg", desc:"Xploit bug WhatsApp sangat gacor sender global stabil dan memiliki tools RAT untuk menyadap hp target melalui phising. serta banyak tools lainnya yang gacor. silahkan pilih role sesuai yang kamu mau.", prices:[["FULL UPDATE","Rp 50.000","Permanen"],["RESELLER","Rp 80.000","Permanen"],["PARTNER","Rp 150.000","Permanen"]]},
-  {id:"NEXSUS INFINITY", img:"nexsus.jpg", desc:"Xploit bug WhatsApp sangat gacor sender global stabil dan memiliki tools RAT untuk menyadap hp target melalui phising. serta banyak tools lainnya yang gacor. silahkan pilih role sesuai yang kamu mau.", prices:[["7 HARI","Rp 10.000","7 Hari"],["1 BULAN","Rp 30.000","30 Hari"],["FULL UPDATE","Rp 40.000","Permanen"],["RESELLER (DISKON)","Rp 45.000","Permanen"],["ADMIN","Rp 60.000","Permanen"],["PARTNER","Rp 75.000","Permanen"],["MODERATOR (DISKON)","Rp 65.000","Permanen"],["OWNER (DISKON)","Rp 40.000","Permanen"]]},
-  {id:"TRAPENDEN [OFFLINE UPDATE]", img:"trapenden.jpg", desc:"Xploit bug WhatsApp sangat gacor sender global stabil dan memiliki tools RAT untuk menyadap hp target melalui phising. serta banyak tools lainnya yang gacor. silahkan pilih role sesuai yang kamu mau.", prices:[["PERHARI","Rp 3.000","1 Hari"],["PERBULAN","Rp 15.000","30 Hari"],["FULL UPDATE","Rp 25.000","Permanen"],["RESELLER","Rp 45.000","Permanen"],["VIP","Rp 55.000","Permanen"],["PT","Rp 70.000","Permanen"],["TK","Rp 90.000","Permanen"]]},
-  {id:"ORCA MALIGNANT [OFFLINE UPDATE]", img:"orca.jpg", desc:"Xploit bug WhatsApp sangat gacor sender global stabil dan memiliki tools RAT untuk menyadap hp target melalui phising. serta banyak tools lainnya yang gacor. silahkan pilih role sesuai yang kamu mau.", prices:[["FULL UPDATE","Rp 20.000","Permanen"],["RESELLER","Rp 40.000","Permanen"],["VIP","Rp 100.000","Permanen"],["ADMIN","Rp 60.000","Permanen"],["PARTNER","Rp 75.000","Permanen"],["MODERATOR","Rp 90.000","Permanen"],["OWNER","Rp 120.000","Permanen"]]},
-  {id:"TR4SFLOX XRAT [OFFLINE UPDATE]", img:"tr4sflox.jpg", desc:"Xploit bug WhatsApp sangat gacor sender global stabil dan memiliki tools RAT untuk menyadap hp target melalui phising. serta banyak tools lainnya yang gacor. silahkan pilih role sesuai yang kamu mau.", prices:[["FULL UPDATE","Rp 20.000","Permanen"],["VIP","Rp 25.000","Permanen"],["RESELLER","Rp 30.000","Permanen"],["ADMIN","Rp 35.000","Permanen"],["TK (Tangan Kanan)","Rp 40.000","Permanen"],["OWNER","Rp 50.000","Permanen"]]},
-  {id:"X-GTR4SH [OFFLINE UPDATE]", img:"xgtr4sh.jpg", desc:"Xploit bug WhatsApp sangat gacor sender global stabil dan memiliki tools RAT untuk menyadap hp target melalui phising. serta banyak tools lainnya yang gacor. silahkan pilih role sesuai yang kamu mau.", prices:[["FULL UPDATE","Rp 25.000","Permanen"],["RESELLER","Rp 45.000","Permanen"],["ADMIN","Rp 70.000","Permanen"],["PARTNER","Rp 80.000","Permanen"],["MODERATOR","Rp 120.000","Permanen"],["VIP","Rp 140.000","Permanen"]]},
-  {id:"TOXIC AVENGERS", img:"toxic.jpg", desc:"Xploit bug WhatsApp sangat gacor sender global stabil dan memiliki tools RAT untuk menyadap hp target melalui phising. serta banyak tools lainnya yang gacor. silahkan pilih role sesuai yang kamu mau.", prices:[["1 HARI","Rp 3.000","1 Hari"],["1 MINGGU","Rp 7.000","7 Hari"],["1 BULAN","Rp 10.000","30 Hari"],["FULL UPDATE","Rp 20.000","Permanen"],["RESELLER 1 BULAN","Rp 30.000","30 Hari"],["RESELLER PERMANEN","Rp 50.000","Permanen"],["ADMIN","Rp 60.000","Permanen"],["PARTNER","Rp 70.000","Permanen"],["MODERATOR","Rp 100.000","Permanen"]]},
-];
-let cur={apk:"",paket:"",harga:"",masa:""};
-const grid=document.getElementById('grid'); grid.innerHTML='';
-products.forEach((p,idx)=>{grid.innerHTML+=`<div class="p-card" style="animation-delay:${idx*0.08}s" onclick="openBuying('${p.id}')"><div class="p-img"><div class="p-badge">OPEN / READY</div><img src="${p.img}" onerror="this.src='https://via.placeholder.com/300x300/FFFFFF/000000?text=${encodeURIComponent(p.id)}'"></div><div class="p-name"><span style="width:9px;height:9px;border-radius:50%;background:#000;display:inline-block"></span> ${p.id}</div><div class="p-desc">${p.desc}</div><div class="p-actions"><button class="btn-pre" onclick="event.stopPropagation();openBuying('${p.id}')">PREVIEW</button><button class="btn-buy" onclick="event.stopPropagation();openBuying('${p.id}')">BUYING</button></div></div>`});
-function openBuying(name){const prod=products.find(x=>x.id===name); document.getElementById('buyingTitle').innerText=prod.id; let html=''; prod.prices.forEach(pr=>{html+=`<div class="price-label">${pr[0]}</div><div class="price-row"><div><div style="font-size:12px;color:#666">${pr[2]}</div><b>${pr[1]}</b></div><button class="btn-bayar" onclick="goPayment('${prod.id}','${pr[0]}','${pr[1]}','${pr[2]}')">Bayar</button></div>`}); document.getElementById('buyingList').innerHTML=html; document.getElementById('buyingModal').classList.add('show')}
-function closeBuying(){document.getElementById('buyingModal').classList.remove('show')}
-function goPayment(apk,paket,harga,masa){cur={apk,paket,harga,masa}; closeBuying(); setTimeout(()=>{document.getElementById('payPrice').innerText=harga; document.getElementById('dBarang').innerText=apk; document.getElementById('dRole').innerText=paket; document.getElementById('dMasa').innerText=masa; document.getElementById('dHarga').innerText=harga; document.getElementById('dTanggal').innerText=new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'}); document.getElementById('paymentModal').classList.add('show')},180)}
-function closePayment(){document.getElementById('paymentModal').classList.remove('show')}
-function goWhatsapp(){const text=`Hallo Dappak, saya ingin konfirmasi pembayaran%0A%0AProduk: ${cur.apk}%0APaket: ${cur.paket}%0AHarga: ${cur.harga}%0AMasa: ${cur.masa}`; window.open(`https://wa.me/6283879195047?text=${text}`,'_blank')}
-function goTelegram(){window.open(`https://t.me/Dappak_Reals1?text=Hallo%20sudah%20bayar%20${cur.apk}%20${cur.paket}`,'_blank')}
-function doLogin(){const u=document.getElementById('u').value.trim(); const p=document.getElementById('p').value; if(u==='Admin' && p==='00'){ sessionStorage.setItem('dap_admin','1'); goPage('admin'); renderAdmin(); } else { document.getElementById('err').style.display='block' }}
-let list=JSON.parse(localStorage.getItem('dap_products')||'[]');
-function renderAdmin(){ document.getElementById('listProduk').innerHTML=list.length?list.map((x,i)=>`<div style="border:2px solid #000;border-radius:12px;padding:10px;margin-bottom:8px;display:flex;justify-content:space-between"><span><b>${x.name}</b><br>${x.price}</span><span onclick="delProd(${i})" style="cursor:pointer">X</span></div>`).join(''):'<div style="color:#888">Belum ada produk tambahan.</div>'; document.getElementById('totalProduk').innerText=7+list.length }
-function delProd(i){list.splice(i,1); localStorage.setItem('dap_products',JSON.stringify(list)); renderAdmin()}
-function logout(){sessionStorage.removeItem('dap_admin'); goPage('login')}
-renderAdmin();
-refreshDeleteList();
-function refreshDeleteList(){
-  try{
-    let listNama = [];
-    if(typeof products !== 'undefined' && Array.isArray(products)){
-      products.forEach(p => {
-        if(typeof p === 'string') listNama.push(p);
-        else if(p) listNama.push(p.nama || p.n || p.name || p.apk || p.id || p.title || '');
-      });
-    }
-    let a = [];
-    try{ a = JSON.parse(localStorage.getItem('dap_products') || '[]'); }catch(e){}
-    a.forEach(p => {
-      if(typeof p === 'string') listNama.push(p);
-      else if(p) listNama.push(p.nama || p.n || p.name || p.apk || p.id || '');
-    });
-    listNama = [...new Set(listNama)].filter(x => x);
-    buatDapSelect('delProductWrap', listNama);
-  }catch(e){}
-}
-function addProduct(){
-  let nama = document.getElementById('newName').value.trim();
-  let harga = document.getElementById('newPrice').value.trim();
-  let role = document.getElementById('newRoleWrap').dataset.value;
-  if(!nama || !harga || !role){ showDapModal('LENGKAPI DATA', 'Isi Nama, Harga dan Role dulu bre!'); return; }
-  let produk = JSON.parse(localStorage.getItem('dapProduk') || '[]');
-  produk.push({nama:nama, harga:harga, role:role});
-  localStorage.setItem('dapProduk', JSON.stringify(produk));
-  document.getElementById('listProduk').innerHTML += '';
-  refreshDeleteList();
-  showDapModal('BERHASIL', 'Produk berhasil ditambah!');
-}
-async function deleteProduct(){
-  let namaPilih = document.getElementById('delProductWrap')?.dataset.value;
-  let rolePilih = document.getElementById('delRoleWrap')?.dataset.value;
-  if(!namaPilih || !rolePilih){ await showDapModal('BELUM LENGKAP','Pilih Produk & Role dulu bre!'); return; }
-  let yakin = await showDapModal('HAPUS PRODUK', `Yakin hapus ${namaPilih} dengan role ${rolePilih}?`, true, 'YA, HAPUS');
-  if(!yakin) return;
-  let produk = JSON.parse(localStorage.getItem('dapProduk') || '[]');
-  produk = produk.filter(p => !(p.nama === namaPilih && p.role === rolePilih));
-  localStorage.setItem('dapProduk', JSON.stringify(produk));
-  refreshDeleteList();
-  await showDapModal('BERHASIL','Produk berhasil dihapus!');
-}
-let dapResolve = null;
-function showDapModal(judul, teks, showCancel=false, okText='OKE'){
-  document.getElementById('dapModalTitle').innerText = judul;
-  document.getElementById('dapModalText').innerText = teks;
-  document.getElementById('dapModalOk').innerText = okText;
-  document.getElementById('dapModalCancel').style.display = showCancel ? 'block' : 'none';
-  document.getElementById('dapOverlay').classList.add('show');
-  return new Promise(res => dapResolve = res);
-}
-function closeDapModal(val=true){
-  document.getElementById('dapOverlay').classList.remove('show');
-  if(dapResolve) dapResolve(val);
-}
-function buatDapSelect(wrapId, options, onPick){
-  let wrap = document.getElementById(wrapId);
-  if(!wrap) return;
-  let btn = wrap.querySelector('.dap-select-btn span');
-  let list = wrap.querySelector('.dap-select-list');
-  list.innerHTML = options.map(o=>`<div class="dap-opt" data-v="${o}">${o}<span class="dot"></span></div>`).join('');
-  wrap.querySelector('.dap-select-btn').onclick = (e)=>{ e.stopPropagation(); document.querySelectorAll('.dap-select-wrap.open').forEach(w=>{ if(w!==wrap) w.classList.remove('open') }); wrap.classList.toggle('open'); };
-  list.querySelectorAll('.dap-opt').forEach(opt=>{
-    opt.onclick = ()=>{
-      list.querySelectorAll('.dap-opt').forEach(x=>x.classList.remove('active'));
-      opt.classList.add('active');
-      btn.innerText = opt.dataset.v;
-      wrap.classList.remove('open');
-      wrap.dataset.value = opt.dataset.v;
-      if(onPick) onPick(opt.dataset.v);
-    }
-  });
-}
-document.addEventListener('click', ()=> document.querySelectorAll('.dap-select-wrap.open').forEach(w=>w.classList.remove('open')));
-buatDapSelect('newRoleWrap', ['FULL UPDATE','RESELLER','VIP','ADMIN','PARTNER','TK','MODERATOR','OWNER']);
-buatDapSelect('delRoleWrap', ['FULL UPDATE','RESELLER','VIP','ADMIN','PARTNER','TK','MODERATOR','OWNER']);
-syncThemeUI();
-applyStagger(document.getElementById('page-home')); initScrollReveal();
+try{
+  localStorage.removeItem('main');
+  localStorage.removeItem('varr_theme');
+  localStorage.setItem('main','#111111');
+  document.documentElement.style.setProperty('--main','#111111');
+}catch(e){}
 </script>
-<div id="dapOverlay" class="dap-overlay" onclick="if(event.target===this) closeDapModal()">
-  <div class="dap-modal">
-    <h3 id="dapModalTitle">DAP ORDER</h3>
-    <p id="dapModalText">...</p>
-    <div style="display:flex;gap:10px;margin-top:16px">
-      <button id="dapModalCancel" class="dap-btn" style="background:#fff;display:none" onclick="closeDapModal(false)">BATAL</button>
-      <button id="dapModalOk" class="dap-btn" style="background:#FFE600" onclick="closeDapModal(true)">OKE</button>
-    </div>
-  </div>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--main:#111111;--blue:#EDEDED;--salmon:#D9D9D9;--bg:#FFFFFF}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:Inter,sans-serif;background:var(--bg);background-image:radial-gradient(#0002 1.5px,transparent 1.5px);background-size:16px 16px;padding-bottom:96px;overflow-x:hidden}
+body.lock{pointer-events:none}
+.pix{font-family:'Press Start 2P',monospace;line-height:1.6}
+button{position:relative;overflow:hidden;cursor:pointer}
+button:active{transform:translate(2px,2px) scale(.97);box-shadow:1px 1px 0 #000!important}
+.ripple{position:absolute;border-radius:50%;background:#0003;transform:scale(0);animation:rip .55s forwards;pointer-events:none}
+@keyframes rip{to{transform:scale(4);opacity:0}}
+#intro{position:fixed;inset:0;z-index:99999;background:#fff;background-image:radial-gradient(#0002 1.5px,transparent 1.5px);background-size:16px 16px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px;transition:opacity .55s,visibility .55s}
+#intro.hide{opacity:0;visibility:hidden;pointer-events:none}
+#introSpeaker{position:absolute;top:16px;right:16px;width:48px;height:48px;background:#fff;border:3px solid #000;box-shadow:4px 4px 0 #000;display:grid;place-items:center;cursor:pointer}
+.intro-win{width:min(420px,94vw);border:3.5px solid #000;background:#fff;box-shadow:7px 7px 0 #000}
+.intro-win video{width:100%;height:min(62vh,560px);display:block;object-fit:cover;background:#000}
+.loadbar{width:min(390px,88vw);height:16px;border:3px solid #000;background:#fff;margin:16px 0 14px;box-shadow:4px 4px 0 #000;overflow:hidden}
+.loadbar i{display:block;height:100%;width:0;background:#000}
+.btn{border:3px solid #000;background:var(--main);color:#fff;padding:13px 16px;font-family:'Press Start 2P';font-size:10px;box-shadow:4px 4px 0 #000}
+.btn.white{background:#fff;color:#000}.btn.blue{background:#fff;color:#000}.btn.black{background:#000;color:#fff}.btn.salmon{background:#000;color:#fff}
+.header{position:sticky;top:0;z-index:90;height:64px;background:var(--main);border-bottom:4px solid #000;display:flex;justify-content:space-between;align-items:center;padding:0 12px}
+.btn-dap,.btn-theme{border:3px solid #000;background:#fff;padding:10px 13px;display:flex;gap:8px;align-items:center;font-family:'Press Start 2P';font-size:11px;box-shadow:4px 4px 0 #000}
+#themeBg{position:fixed;inset:0;z-index:500;display:none}#themeBg.show{display:block}
+#themePop{position:fixed;top:72px;right:10px;z-index:501;width:225px;background:#fff;border:3.5px solid #000;box-shadow:6px 6px 0 #000;padding:12px;opacity:0;transform:scale(.7);pointer-events:none;transition:.3s;transform-origin:top right}
+#themePop.show{opacity:1;transform:scale(1);pointer-events:auto}
+.theme-pill{width:100%;border:3px solid #000;background:#fff;padding:9px;margin-bottom:8px;display:flex;justify-content:space-between;font-weight:900;box-shadow:3px 3px 0 #000}
+.theme-dot{width:18px;height:18px;border-radius:50%;border:2.5px solid #000;display:inline-block;vertical-align:-4px;margin-right:7px}
+.aktif{font-size:9px;background:#000;color:#fff;padding:3px 7px}
+.wrap{max-width:560px;margin:auto;padding:14px 12px}
+.win{border:3px solid #000;background:#fff;box-shadow:6px 6px 0 #000;margin-bottom:16px;overflow:hidden}
+.win-head{background:var(--main);color:#fff;border-bottom:3px solid #000;padding:9px 12px;display:flex;justify-content:space-between;align-items:center;font-family:'Press Start 2P';font-size:11px}
+.win-btns span{display:inline-grid;place-items:center;width:24px;height:24px;background:#fff;color:#000;border:2px solid #000;margin-left:4px}
+.banner{position:relative}.banner img,.banner video{width:100%;display:block;aspect-ratio:16/9;object-fit:cover;background:#111}
+.checker{height:14px;background:repeating-conic-gradient(#000 0% 25%,#fff 0% 50%) 0 0/14px 14px;border-top:3px solid #000}
+.sticker{position:absolute;background:#fff;color:#000;border:2.5px solid #000;box-shadow:3px 3px 0 #000;padding:5px 8px;font-family:'Press Start 2P';font-size:9px;animation:goyang 2.2s ease-in-out infinite;z-index:2}
+.sticker.b{animation-delay:.7s;background:#000;color:#fff}
+@keyframes goyang{0%,100%{transform:rotate(-5deg) translateX(-5px)}50%{transform:rotate(3deg) translateX(7px)}}
+.speaker{position:absolute;right:10px;bottom:10px;width:42px;height:42px;background:#fff;border:3px solid #000;box-shadow:3px 3px 0 #000;display:grid;place-items:center;cursor:pointer;z-index:2}
+.marquee{background:#000;color:#fff;border:3px solid #000;box-shadow:5px 5px 0 #000;overflow:hidden;white-space:nowrap;padding:9px 0;margin-bottom:16px;transform:rotate(-1deg)}
+.marquee div{display:inline-block;animation:jalan 18s linear infinite;font-family:'Press Start 2P';font-size:10px}
+@keyframes jalan{to{transform:translateX(-50%)}}
+.akun{background:#fff;border:3px solid #000;box-shadow:6px 6px 0 #000;padding:14px;display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.avatar{width:52px;height:52px;background:#000;color:#fff;border:3px solid #000;display:grid;place-items:center;font-family:'Press Start 2P';flex-shrink:0}
+.page{display:none}.page.active{display:block}
+.tag{display:inline-block;background:#000;color:#fff;border:3px solid #000;box-shadow:3px 3px 0 #000;padding:7px 10px;font-family:'Press Start 2P';font-size:9px;transform:rotate(-2deg)}
+.title{font-family:'Press Start 2P';font-size:29px;line-height:1.55;margin:16px 0}
+.title .box{background:#000;color:#fff;border:3px solid #000;padding:2px 10px;box-shadow:5px 5px 0 #000;display:inline-block;transform:rotate(-2deg)}
+.card{border:3.5px solid #000;background:#fff;box-shadow:6px 6px 0 #000;padding:16px;margin:14px 0}
+.info-card{border:3.5px solid #000;background:#fff;box-shadow:5px 5px 0 #000;padding:15px;display:flex;justify-content:space-between;font-weight:900;margin-bottom:12px;cursor:pointer}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.tabs button{border:3px solid #000;background:#fff;padding:15px;font-family:'Press Start 2P';font-size:11px;box-shadow:5px 5px 0 #000}
+.tabs button.on{background:#000;color:#fff}
+.prod-pick{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 12px}
+.prod-pick button{flex:0 0 auto;border:3px solid #000;background:#fff;padding:11px 13px;font-family:'Press Start 2P';font-size:9px;box-shadow:4px 4px 0 #000}
+.prod-pick button.on{background:#000;color:#fff}
+.akses-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.akses{border:3px solid #000;box-shadow:6px 6px 0 #000;padding:16px 14px;cursor:pointer;min-height:118px;text-align:left;width:100%}
+.akses b{font-family:'Press Start 2P';font-size:12px;display:block;line-height:1.6}
+.akses span{display:block;margin:10px 0;font-size:14px}
+.akses strong{font-family:'Press Start 2P';font-size:13px}
+.akses.c0{background:#fff;color:#000}.akses.c1{background:#000;color:#fff}.akses.c2{background:#EDEDED;color:#000}.akses.c3{background:#222;color:#fff}.akses.c4{background:#fff;color:#000}.akses.c5{background:#D9D9D9;color:#000}
+.akses.sel{background:#fff!important;color:#000!important;outline:4px solid #000;box-shadow:6px 6px 0 #000}
+.bottom-bar{position:fixed;left:12px;right:12px;bottom:82px;z-index:70;max-width:536px;margin:auto;background:#fff;border:3px solid #000;box-shadow:6px 6px 0 #000;padding:13px 14px;display:none;justify-content:space-between;align-items:center;gap:10px}
+.bottom-bar.show{display:flex}
+.uprole{background:#000;color:#fff;border:3px solid #000;box-shadow:5px 5px 0 #000;padding:14px;margin:16px 0;font-size:14px}
+.uprole a{color:#fff}
+.card-icon{width:58px;height:58px;border:3px solid #000;display:flex;align-items:center;justify-content:center;box-shadow:3px 3px 0 #000}
+.btn-contact{width:100%;border:3.5px solid #000;border-radius:999px;padding:14px;font-weight:900;box-shadow:4px 4px 0 #000}
+label{font-weight:900;font-size:13px;display:block;margin:14px 0 6px}
+input{width:100%;border:3px solid #000;padding:13px;font-size:15px;outline:none;font-family:Inter}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:4px solid #000;display:flex;gap:8px;padding:8px;z-index:80}
+.nav button{flex:1;border:3.5px solid #000;background:#fff;padding:9px 2px;font-weight:900;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:4px;box-shadow:3px 3px 0 #000}
+.nav button.on{background:#000;color:#fff}
+.nav button.on svg{stroke:#fff}
+#menuBg{position:fixed;inset:0;background:#0009;z-index:200;opacity:0;pointer-events:none;transition:.35s}#menuBg.show{opacity:1;pointer-events:auto}
+#menuDrawer{position:fixed;top:0;left:0;bottom:0;width:82%;max-width:360px;background:#fff;border-right:4px solid #000;z-index:201;transform:translateX(-105%);transition:.55s;overflow-y:auto;padding-bottom:20px}
+#menuDrawer.show{transform:none}
+.menu-top{background:var(--main);border-bottom:4px solid #000;padding:16px;display:flex;justify-content:space-between;position:sticky;top:0}
+.menu-item{border:3.5px solid #000;padding:14px 16px;font-weight:900;box-shadow:4px 4px 0 #000;margin:10px 12px 0;cursor:pointer;background:#fff}
+#pageTrans{position:fixed;inset:0;background:#fff;z-index:9000;opacity:0;pointer-events:none;transition:.35s}#pageTrans.on{opacity:1}
+.modal-bg{position:fixed;inset:0;background:#000a;z-index:400;display:flex;align-items:flex-start;justify-content:center;padding:12px;overflow-y:auto;opacity:0;pointer-events:none;transition:.3s}
+.modal-bg.show{opacity:1;pointer-events:auto}
+.modal{width:100%;max-width:460px;background:#fff;border:3.5px solid #000;box-shadow:8px 8px 0 #000}
+.modal-body{padding:16px}
+.qris-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.qris-x{width:58px;height:52px;background:#000;color:#fff;border:3px solid #000;box-shadow:4px 4px 0 #000;display:grid;place-items:center;cursor:pointer}
+.price-box{background:#000;color:#fff;border:3px solid #000;box-shadow:5px 5px 0 #000;padding:16px;display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.dana-box{border:3px solid #000;background:#fff;padding:16px;text-align:center;box-shadow:5px 5px 0 #000}
+.btn-simpan{width:100%;background:#000;color:#fff;border:3px solid #000;box-shadow:5px 5px 0 #000;padding:16px;font-family:'Press Start 2P';font-size:11px;margin-top:16px}
+.upload{border:3px dashed #000;background:#EDEDED;padding:18px;text-align:center;margin-top:14px;cursor:pointer;display:flex;gap:10px;align-items:center;justify-content:center;font-weight:800}
+.detail-box{margin-top:14px;border:3px solid #000;background:#fff;padding:12px;box-shadow:4px 4px 0 #000}
+.detail-row{display:flex;justify-content:space-between;font-size:13px;margin-bottom:8px}.detail-row .k{color:#888}.detail-row .v{font-weight:800;text-align:right}
+.note-box{margin-top:12px;border:2px solid #000;background:#EDEDED;padding:11px;font-size:12px;line-height:1.5}
+.dap-select-wrap{position:relative}.dap-select-btn{width:100%;padding:12px;border:2.5px solid #000;background:#fff;display:flex;justify-content:space-between;font-weight:800;box-shadow:3px 3px 0 #000;cursor:pointer}
+.dap-select-list{position:absolute;top:calc(100% + 8px);left:0;right:0;z-index:99;background:#fff;border:2.5px solid #000;box-shadow:4px 4px 0 #000;max-height:0;opacity:0;overflow:hidden;transition:.3s;pointer-events:none}
+.dap-select-wrap.open .dap-select-list{max-height:280px;opacity:1;overflow-y:auto;pointer-events:auto}
+.dap-opt{padding:13px;font-weight:800;border-bottom:1px dashed #0004;cursor:pointer;display:flex;justify-content:space-between}.dap-opt.active{background:#EDEDED}
+.dap-opt .dot{width:18px;height:18px;border:2px solid #000;border-radius:50%}.dap-opt.active .dot{background:#000}
+.dap-overlay{position:fixed;inset:0;background:#0009;z-index:999;display:none;align-items:flex-end;justify-content:center;padding:12px}.dap-overlay.show{display:flex}
+.dap-modal{width:100%;max-width:480px;background:#fff;border:3px solid #000;box-shadow:6px 6px 0 #000;padding:20px}
+.dap-btn{flex:1;padding:13px;border:3px solid #000;font-weight:900;box-shadow:3px 3px 0 #000;background:#fff}
+</style></head><body>
+
+<div id="intro"><div id="introSpeaker" onclick="toggleIntroSuara()"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.4"><path d="M11 5 6 9H3v6h3l5 4z" fill="black"/><path d="M15 9c1.5 1.8 1.5 4.2 0 6M18 7c2.5 3 2.5 7 0 10"/></svg></div>
+<div class="intro-win"><div class="win-head"><span>intro.exe</span><span class="win-btns"><span>-</span><span>□</span><span style="background:#000;color:#fff" onclick="skipIntro()">X</span></span></div>
+<video id="introVid" src="intro.mp4" autoplay muted playsinline preload="auto"></video></div>
+<div class="loadbar"><i id="introBar"></i></div>
+<div style="display:flex;gap:12px"><button class="btn white" id="btnSuara" onclick="toggleIntroSuara()">Suara: mati</button><button class="btn" onclick="skipIntro()">Skip &gt;&gt;</button></div></div>
+
+<div id="pageTrans"></div>
+<div class="header"><div class="btn-dap" onclick="openMenu()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="3"><path d="M4 6h16M4 12h16M4 18h16"/></svg>VarrOrder</div>
+<div class="btn-theme" onclick="toggleThemePop(event)"><svg width="27" height="27" viewBox="0 0 24 24"><path d="M12 3C7 3 3 7 3 12c0 3.5 2 6.5 5 8 .8.4 1.5-.2 1.2-1-.2-.6-.4-1.2 0-1.8.4-.6 1.2-.7 1.8-.4.6.3 1.4.2 1.8-.4.4-.6.1-1.4-.5-1.7-.8-.4-1.1-1.4-.6-2.1.5-.7 1.5-.8 2.2-.3.9.6 2.1.1 2.4-.9.3-1-.3-2.1-1.3-2.4-1.1-.3-1.6-1.6-1-2.5.6-.9 1.8-1 2.5-.3 1 1 2.5.3 2.5-1C21 4 19 3 12 3Z" fill="#111" stroke="black" stroke-width="2"/><circle cx="7.5" cy="10.5" r="1.3" fill="#fff"/><circle cx="10" cy="7" r="1.3" fill="#fff"/><circle cx="14" cy="7.5" r="1.3" fill="#fff"/></svg></div></div>
+<div id="themeBg" onclick="closeThemePop()"></div>
+<div id="themePop"><h4 class="pix" style="font-size:11px;margin:0 0 10px">PILIH WARNA TEMA</h4>
+<button class="theme-pill" data-color="#111111" onclick="pickTheme('#111111')"><span><span class="theme-dot" style="background:linear-gradient(90deg,#000 50%,#fff 50%)"></span>Hitam Putih</span><span class="aktif">AKTIF</span></button>
+<button class="theme-pill" data-color="#FF5A5A" onclick="pickTheme('#FF5A5A')"><span><span class="theme-dot" style="background:#FF5A5A"></span>Merah Pixel</span><span class="aktif" style="display:none">AKTIF</span></button>
+<button class="theme-pill" data-color="#FFDE59" onclick="pickTheme('#FFDE59')"><span><span class="theme-dot" style="background:#FFDE59"></span>Kuning</span><span class="aktif" style="display:none">AKTIF</span></button>
+<button class="theme-pill" data-color="#B388FF" onclick="pickTheme('#B388FF')"><span><span class="theme-dot" style="background:#B388FF"></span>Ungu</span><span class="aktif" style="display:none">AKTIF</span></button>
+<button class="theme-pill" data-color="#8AFF8A" onclick="pickTheme('#8AFF8A')"><span><span class="theme-dot" style="background:#8AFF8A"></span>Hijau</span><span class="aktif" style="display:none">AKTIF</span></button>
+<button class="theme-pill" data-color="#7AC7FF" onclick="pickTheme('#7AC7FF')"><span><span class="theme-dot" style="background:#7AC7FF"></span>Biru</span><span class="aktif" style="display:none">AKTIF</span></button></div>
+
+<div class="wrap">
+<div id="page-home" class="page active">
+<div class="win"><div class="win-head"><span>VarrOrder.exe</span><span class="win-btns"><span>-</span><span>□</span><span style="background:#000;color:#fff">X</span></span></div>
+<div class="banner"><img src="banner.jpg" onerror="this.src='https://via.placeholder.com/800x450/111111/FFFFFF?text=VarrOrder'"><span class="sticker" style="top:12px;left:10px">DANA ONLY</span><span class="sticker b" style="bottom:12px;right:10px">Auto Order</span></div><div class="checker"></div></div>
+<div class="win"><div class="win-head" style="background:#000"><span>LAYERS.MP4</span><span class="win-btns"><span>-</span><span>□</span><span style="background:#fff;color:#000">X</span></span></div>
+<div class="banner"><video id="vid" src="layers.mp4" autoplay muted loop playsinline></video><span class="sticker" style="top:12px;left:10px">DANA ONLY</span><span class="sticker b" style="bottom:12px;left:10px">Auto order</span>
+<div class="speaker" onclick="toggleSuara()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.4"><path d="M11 5 6 9H3v6h3l5 4z" fill="black"/><path d="M15 9c1.5 1.8 1.5 4.2 0 6"/></svg></div></div></div>
+<div class="marquee"><div>Web VarrOrder jual panel server ✦ Panel 3GB sampai Unlimited ✦ Bayar TF Dana Only ✦&nbsp;Web VarrOrder jual panel server ✦ Panel 3GB sampai Unlimited ✦ Bayar TF Dana Only ✦&nbsp;</div></div>
+<div class="akun"><div class="avatar" id="ava">U</div><div style="flex:1"><div style="font-size:13px">Akun kamu</div><b class="pix" id="namaUser" style="font-size:12px">User</b></div><button class="btn" onclick="ubahNama()">Ubah</button></div>
+<span class="tag">● PRODUCT &amp; TESTIMONI</span>
+<div class="title">PANEL<br><span class="box">SERVER</span><br>BUAT<br>APLIKASI</div>
+<p>VarrOrder menjual panel untuk menghidupkan aplikasi kamu. Tersedia Panel 3GB sampai Unlimited, proses lewat admin, fast respon dan amanah.</p>
+<button class="btn black" onclick="goPage('produk')">JELAJAHI PRODUCT →</button>
+<div class="card" style="background:#000;color:#fff"><span class="tag" style="background:#fff;color:#000">● VARR OFFICIALLY</span><p style="font-weight:700">Tempat order panel server. Periksa informasi produk dan ketentuan sebelum melakukan transaksi.</p><div>© 2026 Varr Officially.</div></div>
+<div class="info-card" onclick="goPage('produk')"><span>Jelajahi Product</span><span>↗</span></div>
+<div class="info-card" style="background:#000;color:#fff" onclick="goPage('tutorial')"><span>Tutorial Membeli</span><span>→</span></div>
+<div class="info-card" onclick="goPage('aturan')"><span>Aturan Jual Beli</span><span>→</span></div>
 </div>
-</body>
-</html>
+
+<div id="page-tutorial" class="page"><div class="card" style="background:#000;color:#fff;margin-top:0"><div style="display:inline-block;background:#fff;color:#000;padding:6px 10px;font-size:11px;font-weight:900">VARR OFFICIALLY • PANDUAN PEMBELI</div><h2 class="pix" style="font-size:18px">TUTORIAL BELI</h2><p>Ikuti langkah berikut untuk memilih panel, menyelesaikan pembayaran, dan menghubungi admin.</p></div>
+<div class="card"><h3>Langkah Pembelian Panel</h3><p><b>1. Buka halaman Product.</b> Pilih panel dari katalog.</p><p><b>2. Periksa detail panel.</b> Pastikan ukuran RAM sesuai kebutuhan aplikasi kamu.</p><p><b>3. Pilih panel.</b> Pilih 3GB sampai Unlimited, pastikan total harga benar.</p><p><b>4. Periksa pesanan</b> di bar bawah sebelum bayar.</p><p><b>5. TF Dana Only</b> ke nomor 083196097318 sesuai nominal.</p><p><b>6. Upload bukti TF</b> lalu hubungi admin via WhatsApp/Telegram untuk minta panelnya.</p><p><b>7. Tunggu konfirmasi.</b> Panel dikirim admin setelah pembayaran diverifikasi. Simpan bukti transaksi.</p></div>
+<div class="card" style="background:#EDEDED"><b>Tips:</b> Tanyakan ke admin sebelum membayar kalau bingung pilih ukuran panel. Jangan bagikan password panel kamu ke orang lain.</div>
+<button class="btn black" onclick="goPage('produk')">→ Mulai Belanja</button></div>
+
+<div id="page-aturan" class="page"><div class="card" style="background:#000;color:#fff;margin-top:0"><div style="display:inline-block;background:#fff;color:#000;padding:6px 10px;font-size:11px;font-weight:900">VARR OFFICIALLY • INFORMASI PEMBELI</div><h2 class="pix" style="font-size:18px">ATURAN JUAL BELI</h2><p>Baca ketentuan sebelum memesan panel.</p></div>
+<div class="card"><h3>Ketentuan Transaksi Panel</h3><p><b>1. Periksa ukuran panel</b> sebelum membeli, sesuaikan dengan kebutuhan aplikasi.</p><p><b>2. Pilih panel</b> dengan teliti, salah pilih ukuran bukan tanggung jawab admin.</p><p><b>3. Nominal TF Dana</b> harus benar sesuai harga panel.</p><p><b>4. Simpan bukti TF</b> dan kirim ke admin.</p><p><b>5. Verifikasi admin</b> dulu baru panel dikirim.</p><p><b>6. Jangan bagikan</b> data login panel ke orang lain.</p><p><b>7. Gunakan panel secara wajar</b>, jangan dipakai buat hal ilegal, spam, atau merugikan server.</p><p><b>8. Refund</b> ditinjau dari status pesanan, panel yang sudah dikirim dan dipakai tidak bisa refund.</p><p><b>9. Gunakan secara legal</b>, patuhi hukum yang berlaku.</p><p><b>10. Ada masalah</b> hubungi admin, jangan TF ulang.</p></div>
+<div class="card" style="background:#EDEDED"><b>Catatan:</b> Hak konsumen tetap dihormati.</div>
+<button class="btn black" onclick="goPage('home')">← Kembali ke Home</button></div>
+
+<div id="page-produk" class="page">
+<div class="akun" style="margin-bottom:4px"><div class="avatar" id="ava2">U</div><div style="flex:1"><div style="font-size:13px">Akun kamu</div><b class="pix" id="namaUser2" style="font-size:12px">User</b></div><button class="btn" onclick="ubahNama()">Ubah</button></div>
+<div class="tabs"><button id="tabOrder" class="on" onclick="setTab('order')">Order</button><button id="tabInfo" onclick="setTab('info')">Info</button></div>
+<div id="tabOrderBox"><div class="pix" style="font-size:13px;margin:8px 0">Pilih produk</div><div class="prod-pick" id="prodPick"></div>
+<div id="prodDesc" style="font-size:14px;margin-bottom:12px"></div>
+<div class="pix" style="font-size:13px;margin:8px 0 12px">Pilih panel</div><div class="akses-grid" id="aksesGrid"></div>
+<div class="uprole">♥ Mau up panel? PV admin <a href="https://t.me/kingHxVarr" target="_blank"><b>@kingHxVarr</b></a></div></div>
+<div id="tabInfoBox" style="display:none"><div class="card" style="margin-top:0"><h3>Info Produk</h3><p id="infoDesc"></p><p>Panel dikirim admin setelah pembayaran TF Dana diverifikasi. Tanya masa aktif dan detail panel ke admin sebelum order.</p><button class="btn" onclick="goPage('tutorial')">Tutorial Membeli</button></div></div>
+</div>
+
+<div id="page-testi" class="page"><span class="tag">TESTIMONI PELANGGAN</span><div class="title" style="font-size:24px">BUKTI<br>TRANSAKSI</div>
+<div class="card" style="text-align:center"><b class="pix" style="font-size:12px">BELUM ADA TESTIMONI</b><p>Testimoni pelanggan akan tampil di sini.</p></div></div>
+
+<div id="page-contact" class="page"><div class="card" style="background:#000;color:#fff;margin-top:0"><h2 class="pix" style="font-size:17px;margin:0">HUBUNGI VarrOrder</h2><p>Pilih kanal kontak resmi.</p></div>
+<div class="card"><div class="card-icon" style="background:#fff"><svg width="28" height="28" viewBox="0 0 24 24" fill="black"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg></div><h3>WHATSAPP</h3><p>Chat langsung dengan admin.</p><button class="btn-contact" style="background:#000;color:#fff" onclick="window.open('https://wa.me/6283196097318')">BUKA WHATSAPP</button></div>
+<div class="card" style="background:#000;color:#fff"><div class="card-icon" style="background:#fff"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.3"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4Z"/></svg></div><h3>TELEGRAM</h3><p>Hubungi admin melalui Telegram.</p><button class="btn-contact" style="background:#fff;color:#000" onclick="window.open('https://t.me/kingHxVarr')">BUKA TELEGRAM</button></div></div>
+
+<div id="page-login" class="page"><div class="card" style="margin-top:0"><div style="width:64px;height:64px;margin:auto;background:#000;color:#fff;border:3.5px solid #000;display:grid;place-items:center;box-shadow:4px 4px 0 #000"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.3"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+<h2 class="pix" style="text-align:center;font-size:18px">LOGIN ADMIN</h2><p style="text-align:center;color:#666">Masuk untuk mengelola toko</p>
+<div style="background:#EDEDED;border:3px solid #000;padding:12px;font-size:13px"><b>Akses khusus administrator.</b><br>Kredensial tidak disediakan di halaman publik.</div>
+<label>USERNAME</label><input id="u"><label>PASSWORD</label><input id="p" type="password">
+<button class="btn-contact" style="background:#000;color:#fff;margin-top:18px" onclick="doLogin()">MASUK KE DASHBOARD ADMIN</button>
+<p id="err" style="display:none;color:#D00;font-weight:900;text-align:center">Username atau Password Tidak Valid!</p></div></div>
+
+<div id="page-admin" class="page"><h2 class="pix" style="font-size:18px;margin:0">DASHBOARD ADMIN</h2><p>Halo, KingVarr. Kelola produk dari sini.</p>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div class="card" style="margin:0"><div style="font-size:12px;font-weight:900;color:#888">TOTAL PRODUK</div><b class="pix" id="totalProduk">1</b><div>Produk Aktif</div></div>
+<div class="card" style="margin:0;background:#000;color:#fff"><div style="font-size:12px;font-weight:900">DATABASE</div><b>Terhubung</b><div>VarrOrder</div></div></div>
+<div class="card"><h3 style="margin:0">AGENT MANAJEMEN</h3><p style="color:#666;font-size:13px">Data tersimpan di browser untuk demo ini.</p>
+<label>NAMA PRODUK BARU</label><input id="newName"><label>HARGA</label><input id="newPrice" placeholder="Rp20.000">
+<label>PILIH PAKET</label><div class="dap-select-wrap" id="newRoleWrap"><div class="dap-select-btn"><span>-- Pilih Paket --</span><b>▼</b></div><div class="dap-select-list"></div></div>
+<button class="btn-contact" style="background:#000;color:#fff;margin-top:14px" onclick="addProduct()">TAMBAH PRODUK (DEMO)</button><div id="listProduk" style="margin-top:12px"></div>
+<div style="border-top:2px dashed #000;margin-top:18px"><h3>HAPUS PRODUK</h3>
+<label>PILIH PRODUK</label><div class="dap-select-wrap" id="delProductWrap"><div class="dap-select-btn"><span>-- Pilih Produk --</span><b>▼</b></div><div class="dap-select-list"></div></div>
+<label>PILIH PAKET</label><div class="dap-select-wrap" id="delRoleWrap"><div class="dap-select-btn"><span>-- Pilih Paket --</span><b>▼</b></div><div class="dap-select-list"></div></div>
+<button class="btn-contact" style="background:#000;color:#fff;margin-top:12px" onclick="deleteProduct()">HAPUS PRODUK</button></div>
+<button class="btn-contact" style="background:#fff;margin-top:14px" onclick="goPage('produk')">LIHAT KATALOG</button>
+<button class="btn-contact" style="background:#000;color:#fff;margin-top:10px" onclick="logout()">LOGOUT</button></div></div>
+</div>
+
+<div class="bottom-bar" id="bottomBar"><div id="bottomText" style="font-weight:800;font-size:14px">-</div><button class="btn" onclick="openQris()">Bayar</button></div>
+
+<div id="menuBg" onclick="closeMenu()"></div>
+<div id="menuDrawer"><div class="menu-top"><div><div class="pix" style="font-size:14px;color:#fff">MENU UTAMA</div><div style="font-size:12px;font-weight:700;color:#fff">Product, Testi &amp; Layanan</div></div><div class="btn-theme" onclick="closeMenu()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="3"><path d="M6 6l12 12M18 6L6 18"/></svg></div></div>
+<div class="menu-item" onclick="goPage('home')">Beranda</div><div class="menu-item" onclick="goPage('produk')">Katalog Produk</div>
+<div class="menu-item" onclick="goPage('testi')">Testimoni</div><div class="menu-item" onclick="goPage('contact')">Kontak Kami</div>
+<div class="menu-item" style="background:#000;color:#fff" onclick="goPage('login')">Dashboard Admin</div>
+<div style="padding:16px 14px;font-size:12px;color:#888">© VarrOrder • Database Terhubung</div></div>
+
+<div class="nav">
+<button id="nav-home" class="on" onclick="goPage('home')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.3"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M9 22V12h6v10"/></svg>HOME</button>
+<button id="nav-produk" onclick="goPage('produk')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.3"><circle cx="8" cy="21" r="1.5" fill="black"/><circle cx="19" cy="21" r="1.5" fill="black"/><path d="M2 2h2l2 12h14l2-8H6"/></svg>PRODUCT</button>
+<button id="nav-testi" onclick="goPage('testi')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.3"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8"/></svg>TESTI</button>
+<button id="nav-contact" onclick="goPage('contact')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.3"><path d="M22 16.9v3.6a2.5 2.5 0 0 1-2.5 2.5C10.5 23 2.5 15 2.5 5A2.5 2.5 0 0 1 5 2.5h3.6A2 2 0 0 1 10.5 4L12 8a2 2 0 0 1-.9 2.2L9 12.3a16 16 0 0 0 3.7 3.7l2.1-2.1a2 2 0 0 1 2.2-.9l4 1.5a2 2 0 0 1 1 2.4Z"/></svg>CONTACT</button></div>
+
+<div id="paymentModal" class="modal-bg" onclick="closePayment()"><div class="modal" onclick="event.stopPropagation()">
+<div class="win-head"><span>bayar.exe</span><span class="win-btns"><span>-</span><span>□</span><span style="background:#fff;color:#000" onclick="closePayment()">X</span></span></div>
+<div class="modal-body"><div class="qris-head"><b class="pix" style="font-size:17px">TF Dana Only</b>
+<div class="qris-x" onclick="closePayment()"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><path d="M5 5l14 14M19 5L5 19"/></svg></div></div>
+<div class="price-box"><b class="pix" id="payPrice" style="font-size:16px">Rp0</b><button class="btn white" onclick="salinHarga()">Salin</button></div>
+<div class="dana-box"><div style="font-size:12px;font-weight:900;color:#888">NOMOR DANA</div>
+<div class="pix" style="font-size:19px;margin:10px 0">083196097318</div>
+<div style="font-weight:900">Tanpa Nama</div>
+<div style="font-size:13px;margin-top:6px">TF Dana Only, pastikan nomor dan nominal benar sebelum transfer.</div></div>
+<button class="btn-simpan" onclick="salinDana()">Salin Nomor Dana</button>
+<label class="upload"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.4"><path d="M12 16V4m0 0 4 4m-4-4L8 8"/><path d="M4 16v4h16v-4"/></svg><span>Pilih foto bukti transfer</span><input type="file" accept="image/*" hidden onchange="buktiNama.innerText=this.files[0]?.name||''"></label>
+<div id="buktiNama" style="font-size:12px;text-align:center;margin-top:6px"></div>
+<div class="detail-box"><div class="pix" style="font-size:10px;margin-bottom:10px">DETAIL PESANAN</div>
+<div class="detail-row"><span class="k">Barang</span><span class="v" id="dBarang">-</span></div>
+<div class="detail-row"><span class="k">Paket</span><span class="v" id="dRole">-</span></div>
+<div class="detail-row"><span class="k">Masa aktif</span><span class="v" id="dMasa">-</span></div>
+<div class="detail-row"><span class="k">Harga</span><span class="v" id="dHarga">-</span></div>
+<div class="detail-row"><span class="k">Tanggal</span><span class="v" id="dTanggal">-</span></div></div>
+<div class="note-box"><b>!</b> Setelah TF Dana, hubungi admin untuk mendapatkan panel kamu.</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px"><button class="btn white" onclick="goTelegram()">TELEGRAM</button><button class="btn black" onclick="goWhatsapp()">WHATSAPP</button></div>
+</div></div></div>
+
+<div id="dapOverlay" class="dap-overlay" onclick="if(event.target===this)closeDapModal()"><div class="dap-modal">
+<h3 id="dapModalTitle" class="pix" style="font-size:14px;margin:0">VarrOrder</h3><p id="dapModalText">...</p>
+<div style="display:flex;gap:10px;margin-top:16px"><button id="dapModalCancel" class="dap-btn" style="display:none" onclick="closeDapModal(false)">BATAL</button>
+<button id="dapModalOk" class="dap-btn" style="background:#000;color:#fff" onclick="closeDapModal(true)">OKE</button></div></div></div>
+
+<script>
+let AC;function clickSound(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();let t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain(),f=AC.createBiquadFilter();o.type='triangle';o.frequency.setValueAtTime(620,t);o.frequency.exponentialRampToValueAtTime(180,t+.07);f.type='lowpass';f.frequency.value=1400;g.gain.setValueAtTime(.22,t);g.gain.exponentialRampToValueAtTime(.001,t+.09);o.connect(f);f.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+.1)}catch(e){}}
+document.addEventListener('pointerdown',e=>{let el=e.target.closest('button,.btn-dap,.btn-theme,.info-card,.menu-item,.akses,.speaker,#introSpeaker');if(!el)return;clickSound();if(navigator.vibrate)navigator.vibrate(8);
+let r=el.getBoundingClientRect(),s=Math.max(r.width,r.height),rip=document.createElement('span');rip.className='ripple';rip.style.cssText=`width:${s}px;height:${s}px;left:${e.clientX-r.left-s/2}px;top:${e.clientY-r.top-s/2}px`;el.appendChild(rip);setTimeout(()=>rip.remove(),600)});
+let introDone=false;
+function skipIntro(){if(introDone)return;introDone=true;intro.classList.add('hide');try{introVid.pause()}catch(e){}setTimeout(()=>intro.remove(),650)}
+function toggleIntroSuara(){introVid.muted=!introVid.muted;btnSuara.innerText=introVid.muted?'Suara: mati':'Suara: hidup';introVid.play().catch(()=>{})}
+(function(){
+  let fallback=null;
+  introVid.addEventListener('timeupdate',()=>{if(introVid.duration&&isFinite(introVid.duration))introBar.style.width=Math.min(100,introVid.currentTime/introVid.duration*100)+'%'});
+  introVid.addEventListener('ended',()=>{introBar.style.width='100%';setTimeout(skipIntro,300)});
+  introVid.addEventListener('canplay',()=>{if(fallback){clearTimeout(fallback);fallback=null}});
+  introVid.addEventListener('error',()=>{if(!fallback)fallback=setTimeout(skipIntro,8000)},true);
+  if(introVid.ended){introBar.style.width='100%';setTimeout(skipIntro,300)}else{introVid.play().catch(()=>{})}
+})();
+function openMenu(){menuDrawer.classList.add('show');menuBg.classList.add('show')}
+function closeMenu(){menuDrawer.classList.remove('show');menuBg.classList.remove('show')}
+function toggleThemePop(e){e.stopPropagation();themePop.classList.toggle('show');themeBg.classList.toggle('show');syncThemeUI()}
+function closeThemePop(){themePop.classList.remove('show');themeBg.classList.remove('show')}
+function pickTheme(c){document.documentElement.style.setProperty('--main',c);syncThemeUI();setTimeout(closeThemePop,180)}
+function syncThemeUI(){let cur=getComputedStyle(document.documentElement).getPropertyValue('--main').trim().toLowerCase();document.querySelectorAll('.theme-pill').forEach(b=>b.querySelector('.aktif').style.display=b.dataset.color.toLowerCase()===cur?'inline-block':'none')}
+let curPage='home',navLock=false;
+function goPage(n){if(navLock||n===curPage&&n!=='produk'){closeMenu();return}navLock=true;document.body.classList.add('lock');pageTrans.classList.add('on');closeMenu();closeThemePop();
+setTimeout(()=>{document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('page-'+n).classList.add('active');curPage=n;
+document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('on'));let b=document.getElementById('nav-'+n);if(b)b.classList.add('on');
+bottomBar.classList.toggle('show',n==='produk'&&!!cur.harga);window.scrollTo(0,0);pageTrans.classList.remove('on');
+setTimeout(()=>{document.body.classList.remove('lock');navLock=false},600)},380)}
+let nama=localStorage.getItem('varr_nama')||'User';
+function renderNama(){namaUser.innerText=nama;namaUser2.innerText=nama;ava.innerText=ava2.innerText=(nama[0]||'U').toUpperCase()}
+function ubahNama(){let n=prompt('Nama kamu:',nama);if(n&&n.trim()){nama=n.trim();localStorage.setItem('varr_nama',nama);renderNama()}}
+renderNama();
+function toggleSuara(){vid.muted=!vid.muted;vid.play().catch(()=>{})}
+const products=[
+{id:"PANEL",desc:"Panel server buat menghidupkan aplikasi kamu. Pilih ukuran RAM sesuai kebutuhan, Panel 3GB sampai Unlimited.",prices:[
+["Panel 3GB","Panel Server","Rp2.000"],
+["Panel 4GB","Panel Server","Rp3.500"],
+["Panel 5GB","Panel Server","Rp4.000"],
+["Panel 6GB","Panel Server","Rp5.000"],
+["Panel 7GB","Panel Server","Rp6.500"],
+["Panel 8GB","Panel Server","Rp7.500"],
+["Panel 9GB","Panel Server","Rp8.500"],
+["Panel 10GB","Panel Server","Rp10.000"],
+["Panel Unlimited","Panel Server","Rp20.000"]]}];
+let curProd=0,cur={};
+function setTab(t){tabOrder.classList.toggle('on',t==='order');tabInfo.classList.toggle('on',t==='info');tabOrderBox.style.display=t==='order'?'block':'none';tabInfoBox.style.display=t==='info'?'block':'none'}
+function renderProduk(){prodPick.innerHTML=products.map((p,i)=>`<button class="${i===curProd?'on':''}" onclick="pilihProduk(${i})">${p.id}</button>`).join('');
+let p=products[curProd];prodDesc.innerText=p.desc;infoDesc.innerText=p.id+' - '+p.desc;
+aksesGrid.innerHTML=p.prices.map((pr,i)=>`<button class="akses c${i%6} ${cur.apk===p.id&&cur.paket===pr[0]&&cur.masa===pr[1]?'sel':''}" onclick="pilihAkses(${i})"><b>${pr[0]}</b><span>${pr[1]}</span><strong>${pr[2]}</strong></button>`).join('')}
+function pilihProduk(i){curProd=i;cur={};bottomBar.classList.remove('show');renderProduk()}
+function pilihAkses(i){let p=products[curProd],pr=p.prices[i];cur={apk:p.id,paket:pr[0],masa:pr[1],harga:pr[2]};bottomText.innerText=`${pr[0]}, ${pr[2]}`;bottomBar.classList.add('show');renderProduk()}
+renderProduk();
+function openQris(){if(!cur.harga)return;payPrice.innerText=cur.harga;dBarang.innerText=cur.apk;dRole.innerText=cur.paket;dMasa.innerText=cur.masa;dHarga.innerText=cur.harga;dTanggal.innerText=new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});paymentModal.classList.add('show')}
+function closePayment(){paymentModal.classList.remove('show')}
+function salinHarga(){navigator.clipboard.writeText(cur.harga.replace(/[^0-9]/g,''));showDapModal('DISALIN','Nominal '+cur.harga+' sudah disalin.')}
+function salinDana(){navigator.clipboard.writeText('083196097318');showDapModal('DISALIN','Nomor Dana 083196097318 sudah disalin.')}
+function goWhatsapp(){window.open('https://wa.me/6283196097318?text='+encodeURIComponent(`Hallo admin VarrOrder, saya ${nama} ingin konfirmasi pembayaran TF Dana\n\nProduk: ${cur.paket}\nHarga: ${cur.harga}\n\nIni bukti TF saya, minta panelnya ya`))}
+function goTelegram(){window.open('https://t.me/kingHxVarr')}
+function doLogin(){if(u.value.trim()==='KingVarr'&&p.value==='VarrAdmin'){goPage('admin');renderAdmin()}else err.style.display='block'}
+function logout(){goPage('login')}
+let list=JSON.parse(localStorage.getItem('varr_products')||'[]');
+function renderAdmin(){listProduk.innerHTML=list.length?list.map((x,i)=>`<div class="akses c3" style="min-height:auto;margin-bottom:10px"><b>${x.name}</b><span>${x.price} • ${x.role||''}</span><span onclick="delProd(${i})" style="cursor:pointer;font-weight:900">Hapus X</span></div>`).join(''):'<div style="color:#888">Belum ada produk tambahan.</div>';totalProduk.innerText=products.length+list.length}
+function delProd(i){list.splice(i,1);localStorage.setItem('varr_products',JSON.stringify(list));renderAdmin();refreshDeleteList()}
+function addProduct(){let n=newName.value.trim(),h=newPrice.value.trim(),r=newRoleWrap.dataset.value;if(!n||!h||!r)return showDapModal('LENGKAPI DATA','Isi Nama, Harga dan Paket dulu bre!');
+list.push({name:n,price:h,role:r});localStorage.setItem('varr_products',JSON.stringify(list));renderAdmin();refreshDeleteList();showDapModal('BERHASIL','Produk berhasil ditambah!')}
+async function deleteProduct(){let n=delProductWrap.dataset.value,r=delRoleWrap.dataset.value;if(!n||!r)return showDapModal('BELUM LENGKAP','Pilih Produk & Paket dulu bre!');
+if(!await showDapModal('HAPUS PRODUK',`Yakin hapus ${n} paket ${r}?`,true,'YA, HAPUS'))return;
+list=list.filter(x=>!(x.name===n&&x.role===r));localStorage.setItem('varr_products',JSON.stringify(list));renderAdmin();refreshDeleteList();showDapModal('BERHASIL','Produk berhasil dihapus!')}
+let dapResolve;function showDapModal(j,t,cancel=false,ok='OKE'){dapModalTitle.innerText=j;dapModalText.innerText=t;dapModalOk.innerText=ok;dapModalCancel.style.display=cancel?'block':'none';dapOverlay.classList.add('show');return new Promise(r=>dapResolve=r)}
+function closeDapModal(v=true){dapOverlay.classList.remove('show');if(dapResolve)dapResolve(v)}
+function buatDapSelect(id,opts){let w=document.getElementById(id);let btn=w.querySelector('.dap-select-btn span'),le=w.querySelector('.dap-select-list');
+le.innerHTML=opts.map(o=>`<div class="dap-opt" data-v="${o}">${o}<span class="dot"></span></div>`).join('');
+w.querySelector('.dap-select-btn').onclick=e=>{e.stopPropagation();document.querySelectorAll('.dap-select-wrap.open').forEach(x=>{if(x!==w)x.classList.remove('open')});w.classList.toggle('open')};
+le.querySelectorAll('.dap-opt').forEach(o=>o.onclick=()=>{le.querySelectorAll('.dap-opt').forEach(x=>x.classList.remove('active'));o.classList.add('active');btn.innerText=o.dataset.v;w.dataset.value=o.dataset.v;w.classList.remove('open')})}
+document.addEventListener('click',()=>document.querySelectorAll('.dap-select-wrap.open').forEach(w=>w.classList.remove('open')));
+function refreshDeleteList(){buatDapSelect('delProductWrap',[...new Set([...products.map(p=>p.id),...list.map(x=>x.name)])])}
+buatDapSelect('newRoleWrap',['Panel 3GB','Panel 4GB','Panel 5GB','Panel 6GB','Panel 7GB','Panel 8GB','Panel 9GB','Panel 10GB','Panel Unlimited']);
+buatDapSelect('delRoleWrap',['Panel 3GB','Panel 4GB','Panel 5GB','Panel 6GB','Panel 7GB','Panel 8GB','Panel 9GB','Panel 10GB','Panel Unlimited']);
+refreshDeleteList();renderAdmin();
+document.documentElement.style.setProperty('--main','#111111');
+syncThemeUI();
+</script></body></html>
