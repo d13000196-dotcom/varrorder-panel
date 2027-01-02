@@ -155,72 +155,170 @@ input{width:100%;border:3px solid #000;padding:13px;font-size:15px;outline:none;
 <div class="card" style="background:#EDEDED"><b>Tips:</b> Tanyakan ke admin sebelum membayar kalau bingung pilih ukuran panel. Jangan bagikan password panel kamu ke orang lain.</div>
 <button class="btn black" onclick="goPage('produk')">→ Mulai Belanja</button></div>
 
-<div id="page-aturan" class="page"><div class="card" style="background:#000;color:#fff;margin-top:0"><div style="display:inline-block;background:#fff;color:#000;padding:6px 10px;font-size:11px;font-weight:900">VARR OFFICIALLY • INFORMASI PEMBELI</div><h2 class="pix"n.on{background:#000;color:#fff}
-.nav button.on svg{stroke:#fff}
-#menuBg{position:fixed;inset:0;background:#0009;z-index:200;opacity:0;pointer-events:none;transition:.35s}#menuBg.show{opacity:1;pointer-events:auto}
-#menuDrawer{position:fixed;top:0;left:0;bottom:0;width:82%;max-width:360px;background:#fff;border-right:4px solid #000;z-index:201;transform:translateX(-105%);transition:.55s;overflow-y:auto;padding-bottom:20px}
-#menuDrawer.show{transform:none}
-.menu-top{background:var(--main);border-bottom:4px solid #000;padding:16px;display:flex;justify-content:space-between;position:sticky;top:0;color:#fff}
-.menu-item{border:3.5px solid #000;padding:14px 16px;font-weight:900;box-shadow:4px 4px 0 #000;margin:10px 12px 0;cursor:pointer;background:#fff;font-size:11px}
-#pageTrans{position:fixed;inset:0;background:#fff;z-index:9000;opacity:0;pointer-events:none;transition:.35s}#pageTrans.on{opacity:1}
-.modal-bg{position:fixed;inset:0;background:#000a;z-index:400;display:flex;align-items:flex-start;justify-content:center;padding:12px;overflow-y:auto;opacity:0;pointer-events:none;transition:.3s}
-.modal-bg.show{opacity:1;pointer-events:auto}
-.modal{width:100%;max-width:460px;background:#fff;border:3.5px solid #000;box-shadow:8px 8px 0 #000}
-.modal-body{padding:16px}
-.qris-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
-.qris-x{width:58px;height:52px;background:#000;color:#fff;border:3px solid #000;box-shadow:4px 4px 0 #000;display:grid;place-items:center;cursor:pointer;font-family:var(--font-spiky)}
-.price-box{background:#000;color:#fff;border:3px solid #000;box-shadow:5px 5px 0 #000;padding:16px;display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
-.dana-box{border:3px solid #000;background:#fff;padding:16px;text-align:center;box-shadow:5px 5px 0 #000}
-.btn-simpan{width:100%;background:#000;color:#fff;border:3px solid #000;box-shadow:5px 5px 0 #000;padding:16px;font-size:11px;margin-top:16px}
-.upload{border:3px dashed #000;background:#EDEDED;padding:18px;text-align:center;margin-top:14px;cursor:pointer;display:flex;gap:10px;align-items:center;justify-content:center;font-weight:800;font-family:var(--font-pixel);font-style:italic;font-size:10px}
-.detail-box{margin-top:14px;border:3px solid #000;background:#fff;padding:12px;box-shadow:4px 4px 0 #000}
-.detail-row{display:flex;justify-content:space-between;font-size:13px;margin-bottom:8px}.detail-row .k{color:#888}.detail-row .v{font-weight:800;text-align:right}
-.note-box{margin-top:12px;border:2px solid #000;background:#EDEDED;padding:11px;font-size:12px;line-height:1.5}
-.dap-select-wrap{position:relative}.dap-select-btn{width:100%;padding:12px;border:2.5px solid #000;background:#fff;display:flex;justify-content:space-between;font-weight:800;box-shadow:3px 3px 0 #000;cursor:pointer}
-.dap-select-list{position:absolute;top:calc(100% + 8px);left:0;right:0;z-index:99;background:#fff;border:2.5px solid #000;box-shadow:4px 4px 0 #000;max-height:0;opacity:0;overflow:hidden;transition:.3s;pointer-events:none}
-.dap-select-wrap.open .dap-select-list{max-height:280px;opacity:1;overflow-y:auto;pointer-events:auto}
-.dap-opt{padding:13px;font-weight:800;border-bottom:1px dashed #0004;cursor:pointer;display:flex;justify-content:space-between}.dap-opt.active{background:#EDEDED}
-.dap-opt .dot{width:18px;height:18px;border:2px solid #000;border-radius:50%}.dap-opt.active .dot{background:#000}
-.dap-overlay{position:fixed;inset:0;background:#0009;z-index:999;display:none;align-items:flex-end;justify-content:center;padding:12px}.dap-overlay.show{display:flex}
-.dap-modal{width:100%;max-width:480px;background:#fff;border:3px solid #000;box-shadow:6px 6px 0 #000;padding:20px}
-.dap-btn{flex:1;padding:13px;border:3px solid #000;font-weight:900;box-shadow:3px 3px 0 #000;background:#fff}
-</style></head><body>
+<div id="page-aturan" class="page"><div class="card" style="background:#000;color:#fff;margin-top:0"><div style="display:inline-block;background:#fff;color:#000;padding:6px 10px;font-size:11px;font-weight:900">VARR OFFICIALLY • INFORMASI PEMBELI</div><h2 class="pix" style="font-size:18px">ATURAN JUAL BELI</h2><p>Baca ketentuan sebelum memesan panel.</p></div>
+<div class="card"><h3>Ketentuan Transaksi Panel</h3><p><b>1. Periksa ukuran panel</b> sebelum membeli, sesuaikan dengan kebutuhan aplikasi.</p><p><b>2. Pilih panel</b> dengan teliti, salah pilih ukuran bukan tanggung jawab admin.</p><p><b>3. Nominal TF Dana</b> harus benar sesuai harga panel.</p><p><b>4. Simpan bukti TF</b> dan kirim ke admin.</p><p><b>5. Verifikasi admin</b> dulu baru panel dikirim.</p><p><b>6. Jangan bagikan</b> data login panel ke orang lain.</p><p><b>7. Gunakan panel secara wajar</b>, jangan dipakai buat hal ilegal, spam, atau merugikan server.</p><p><b>8. Refund</b> ditinjau dari status pesanan, panel yang sudah dikirim dan dipakai tidak bisa refund.</p><p><b>9. Gunakan secara legal</b>, patuhi hukum yang berlaku.</p><p><b>10. Ada masalah</b> hubungi admin, jangan TF ulang.</p></div>
+<div class="card" style="background:#EDEDED"><b>Catatan:</b> Hak konsumen tetap dihormati.</div>
+<button class="btn black" onclick="goPage('home')">← Kembali ke Home</button></div>
 
-<div id="intro"><div id="introSpeaker" onclick="toggleIntroSuara()"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.4"><path d="M11 5 6 9H3v6h3l5 4z" fill="black"/><path d="M15 9c1.5 1.8 1.5 4.2 0 6M18 7c2.5 3 2.5 7 0 10"/></svg></div>
-<div class="intro-win"><div class="win-head"><span>intro.exe</span><span class="win-btns"><span>-</span><span>□</span><span style="background:#000;color:#fff" onclick="skipIntro()">X</span></span></div>
-<video id="introVid" src="intro.mp4" autoplay muted playsinline preload="auto"></video></div>
-<div class="loadbar"><i id="introBar"></i></div>
-<div style="display:flex;gap:12px"><button class="btn white" id="btnSuara" onclick="toggleIntroSuara()">Suara: mati</button><button class="btn" onclick="skipIntro()">Skip &gt;&gt;</button></div></div>
-
-<div id="pageTrans"></div>
-<div class="header"><div class="btn-dap" onclick="openMenu()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="3"><path d="M4 6h16M4 12h16M4 18h16"/></svg>VarrOrder</div>
-<div class="btn-theme" onclick="toggleThemePop(event)"><svg width="27" height="27" viewBox="0 0 24 24"><path d="M12 3C7 3 3 7 3 12c0 3.5 2 6.5 5 8 .8.4 1.5-.2 1.2-1-.2-.6-.4-1.2 0-1.8.4-.6 1.2-.7 1.8-.4.6.3 1.4.2 1.8-.4.4-.6.1-1.4-.5-1.7-.8-.4-1.1-1.4-.6-2.1.5-.7 1.5-.8 2.2-.3.9.6 2.1.1 2.4-.9.3-1-.3-2.1-1.3-2.4-1.1-.3-1.6-1.6-1-2.5.6-.9 1.8-1 2.5-.3 1 1 2.5.3 2.5-1C21 4 19 3 12 3Z" fill="#111" stroke="black" stroke-width="2"/><circle cx="7.5" cy="10.5" r="1.3" fill="#fff"/><circle cx="10" cy="7" r="1.3" fill="#fff"/><circle cx="14" cy="7.5" r="1.3" fill="#fff"/></svg></div></div>
-<div id="themeBg" onclick="closeThemePop()"></div>
-<div id="themePop"><h4 class="pix" style="font-size:14px;margin:0 0 10px">PILIH WARNA TEMA</h4>
-<button class="theme-pill" data-color="#111111" onclick="pickTheme('#111111')"><span><span class="theme-dot" style="background:linear-gradient(90deg,#000 50%,#fff 50%)"></span>Hitam Putih</span><span class="aktif">AKTIF</span></button>
-<button class="theme-pill" data-color="#FF5A5A" onclick="pickTheme('#FF5A5A')"><span><span class="theme-dot" style="background:#FF5A5A"></span>Merah Pixel</span><span class="aktif" style="display:none">AKTIF</span></button>
-<button class="theme-pill" data-color="#FFDE59" onclick="pickTheme('#FFDE59')"><span><span class="theme-dot" style="background:#FFDE59"></span>Kuning</span><span class="aktif" style="display:none">AKTIF</span></button>
-<button class="theme-pill" data-color="#B388FF" onclick="pickTheme('#B388FF')"><span><span class="theme-dot" style="background:#B388FF"></span>Ungu</span><span class="aktif" style="display:none">AKTIF</span></button>
-<button class="theme-pill" data-color="#8AFF8A" onclick="pickTheme('#8AFF8A')"><span><span class="theme-dot" style="background:#8AFF8A"></span>Hijau</span><span class="aktif" style="display:none">AKTIF</span></button>
-<button class="theme-pill" data-color="#7AC7FF" onclick="pickTheme('#7AC7FF')"><span><span class="theme-dot" style="background:#7AC7FF"></span>Biru</span><span class="aktif" style="display:none">AKTIF</span></button></div>
-
-<div class="wrap">
-<div id="page-home" class="page active">
-<div class="win"><div class="win-head"><span>VarrOrder.exe</span><span class="win-btns"><span>-</span><span>□</span><span style="background:#000;color:#fff">X</span></span></div>
-<div class="banner"><img src="banner.jpg" onerror="this.src='https://via.placeholder.com/800x450/111111/FFFFFF?text=VarrOrder'"><span class="sticker" style="top:12px;left:10px">DANA ONLY</span><span class="sticker b" style="bottom:12px;right:10px">Auto Order</span></div><div class="checker"></div></div>
-<div class="win"><div class="win-head" style="background:#000"><span>LAYERS.exe</span><span class="win-btns"><span>-</span><span>□</span><span style="background:#fff;color:#000">X</span></span></div>
-<div class="banner"><video id="vid" src="layers.mp4" autoplay muted loop playsinline></video><span class="sticker" style="top:12px;left:10px">DANA ONLY</span><span class="sticker b" style="bottom:12px;left:10px">Auto order</span>
-<div class="speaker" onclick="toggleSuara()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.4"><path d="M11 5 6 9H3v6h3l5 4z" fill="black"/><path d="M15 9c1.5 1.8 1.5 4.2 0 6"/></svg></div></div></div>
-<div class="marquee"><div>Web VarrOrder jual panel server ✦ Panel 3GB sampai Unlimited ✦ Bayar TF Dana Only ✦&nbsp;Web VarrOrder jual panel server ✦ Panel 3GB sampai Unlimited ✦ Bayar TF Dana Only ✦&nbsp;</div></div>
-<div class="akun"><div class="avatar" id="ava">U</div><div style="flex:1"><div style="font-size:13px">Akun kamu</div><b class="pix" id="namaUser" style="font-size:16px">User</b></div><button class="btn" onclick="ubahNama()">Ubah</button></div>
-<span class="tag">● PRODUCT &amp; TESTIMONI</span>
-<div class="title">PANEL<br><span class="box">SERVER</span><br>BUAT<br>APLIKASI</div>
-<p>VarrOrder menjual panel untuk menghidupkan aplikasi kamu. Tersedia Panel 3GB sampai Unlimited, proses lewat admin, fast respon dan amanah.</p>
-<button class="btn black" onclick="goPage('produk')">JELAJAHI PRODUCT →</button>
-<div class="card" style="background:#000;color:#fff"><span class="tag" style="background:#fff;color:#000">● VARR OFFICIALLY</span><p style="font-weight:700">Tempat order panel server. Periksa informasi produk dan ketentuan sebelum melakukan transaksi.</p><div>© 2026 Varr Officially.</div></div>
-<div class="info-card" onclick="goPage('produk')"><span>Jelajahi Product</span><span>↗</span></div>
-<div class="info-card" style="background:#000;color:#fff" onclick="goPage('tutorial')"><span>Tutorial Membeli</span><span>→</span></div>
-<div class="info-card" onclick="goPage('aturan')"><span>Aturan Jual Beli</span><span>→</span></div>
+<div id="page-produk" class="page">
+<div class="akun" style="margin-bottom:4px"><div class="avatar" id="ava2">U</div><div style="flex:1"><div style="font-size:13px">Akun kamu</div><b class="pix" id="namaUser2" style="font-size:12px">User</b></div><button class="btn" onclick="ubahNama()">Ubah</button></div>
+<div class="tabs"><button id="tabOrder" class="on" onclick="setTab('order')">Order</button><button id="tabInfo" onclick="setTab('info')">Info</button></div>
+<div id="tabOrderBox"><div class="pix" style="font-size:13px;margin:8px 0">Pilih produk</div><div class="prod-pick" id="prodPick"></div>
+<div id="prodDesc" style="font-size:14px;margin-bottom:12px"></div>
+<div class="pix" style="font-size:13px;margin:8px 0 12px">Pilih panel</div><div class="akses-grid" id="aksesGrid"></div>
+<div class="uprole">♥ Mau up panel? PV admin <a href="https://t.me/kingHxVarr" target="_blank"><b>@kingHxVarr</b></a></div></div>
+<div id="tabInfoBox" style="display:none"><div class="card" style="margin-top:0"><h3>Info Produk</h3><p id="infoDesc"></p><p>Panel dikirim admin setelah pembayaran TF Dana diverifikasi. Tanya masa aktif dan detail panel ke admin sebelum order.</p><button class="btn" onclick="goPage('tutorial')">Tutorial Membeli</button></div></div>
 </div>
 
-<div id="page-tutorial" class="page"><div class="card" style="background:#000;color:#fff;margin-top:0"><div style="display:inline-block;background:#fff;color:#000;padding:6px 10px;font-size:11px;font-weight:900">VARR OFFICIALLY • PANDUAN PEMBELI</div><h2 class="pix" style="font-size:22px">TUTORIAL BELI</h2><p>Ikuti lan
+<div id="page-testi" class="page"><span class="tag">TESTIMONI PELANGGAN</span><div class="title" style="font-size:24px">BUKTI<br>TRANSAKSI</div>
+<div class="card" style="text-align:center"><b class="pix" style="font-size:12px">BELUM ADA TESTIMONI</b><p>Testimoni pelanggan akan tampil di sini.</p></div></div>
+
+<div id="page-contact" class="page"><div class="card" style="background:#000;color:#fff;margin-top:0"><h2 class="pix" style="font-size:17px;margin:0">HUBUNGI VarrOrder</h2><p>Pilih kanal kontak resmi.</p></div>
+<div class="card"><div class="card-icon" style="background:#fff"><svg width="28" height="28" viewBox="0 0 24 24" fill="black"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg></div><h3>WHATSAPP</h3><p>Chat langsung dengan admin.</p><button class="btn-contact" style="background:#000;color:#fff" onclick="window.open('https://wa.me/6283196097318')">BUKA WHATSAPP</button></div>
+<div class="card" style="background:#000;color:#fff"><div class="card-icon" style="background:#fff"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.3"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4Z"/></svg></div><h3>TELEGRAM</h3><p>Hubungi admin melalui Telegram.</p><button class="btn-contact" style="background:#fff;color:#000" onclick="window.open('https://t.me/kingHxVarr')">BUKA TELEGRAM</button></div></div>
+
+<div id="page-login" class="page"><div class="card" style="margin-top:0"><div style="width:64px;height:64px;margin:auto;background:#000;color:#fff;border:3.5px solid #000;display:grid;place-items:center;box-shadow:4px 4px 0 #000"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.3"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+<h2 class="pix" style="text-align:center;font-size:18px">LOGIN ADMIN</h2><p style="text-align:center;color:#666">Masuk untuk mengelola toko</p>
+<div style="background:#EDEDED;border:3px solid #000;padding:12px;font-size:13px"><b>Akses khusus administrator.</b><br>Kredensial tidak disediakan di halaman publik.</div>
+<label>USERNAME</label><input id="u"><label>PASSWORD</label><input id="p" type="password">
+<button class="btn-contact" style="background:#000;color:#fff;margin-top:18px" onclick="doLogin()">MASUK KE DASHBOARD ADMIN</button>
+<p id="err" style="display:none;color:#D00;font-weight:900;text-align:center">Username atau Password Tidak Valid!</p></div></div>
+
+<div id="page-admin" class="page"><h2 class="pix" style="font-size:18px;margin:0">DASHBOARD ADMIN</h2><p>Halo, KingVarr. Kelola produk dari sini.</p>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div class="card" style="margin:0"><div style="font-size:12px;font-weight:900;color:#888">TOTAL PRODUK</div><b class="pix" id="totalProduk">1</b><div>Produk Aktif</div></div>
+<div class="card" style="margin:0;background:#000;color:#fff"><div style="font-size:12px;font-weight:900">DATABASE</div><b>Terhubung</b><div>VarrOrder</div></div></div>
+<div class="card"><h3 style="margin:0">AGENT MANAJEMEN</h3><p style="color:#666;font-size:13px">Data tersimpan di browser untuk demo ini.</p>
+<label>NAMA PRODUK BARU</label><input id="newName"><label>HARGA</label><input id="newPrice" placeholder="Rp20.000">
+<label>PILIH PAKET</label><div class="dap-select-wrap" id="newRoleWrap"><div class="dap-select-btn"><span>-- Pilih Paket --</span><b>▼</b></div><div class="dap-select-list"></div></div>
+<button class="btn-contact" style="background:#000;color:#fff;margin-top:14px" onclick="addProduct()">TAMBAH PRODUK (DEMO)</button><div id="listProduk" style="margin-top:12px"></div>
+<div style="border-top:2px dashed #000;margin-top:18px"><h3>HAPUS PRODUK</h3>
+<label>PILIH PRODUK</label><div class="dap-select-wrap" id="delProductWrap"><div class="dap-select-btn"><span>-- Pilih Produk --</span><b>▼</b></div><div class="dap-select-list"></div></div>
+<label>PILIH PAKET</label><div class="dap-select-wrap" id="delRoleWrap"><div class="dap-select-btn"><span>-- Pilih Paket --</span><b>▼</b></div><div class="dap-select-list"></div></div>
+<button class="btn-contact" style="background:#000;color:#fff;margin-top:12px" onclick="deleteProduct()">HAPUS PRODUK</button></div>
+<button class="btn-contact" style="background:#fff;margin-top:14px" onclick="goPage('produk')">LIHAT KATALOG</button>
+<button class="btn-contact" style="background:#000;color:#fff;margin-top:10px" onclick="logout()">LOGOUT</button></div></div>
+</div>
+
+<div class="bottom-bar" id="bottomBar"><div id="bottomText" style="font-weight:800;font-size:14px">-</div><button class="btn" onclick="openQris()">Bayar</button></div>
+
+<div id="menuBg" onclick="closeMenu()"></div>
+<div id="menuDrawer"><div class="menu-top"><div><div class="pix" style="font-size:14px;color:#fff">MENU UTAMA</div><div style="font-size:12px;font-weight:700;color:#fff">Product, Testi &amp; Layanan</div></div><div class="btn-theme" onclick="closeMenu()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="3"><path d="M6 6l12 12M18 6L6 18"/></svg></div></div>
+<div class="menu-item" onclick="goPage('home')">Beranda</div><div class="menu-item" onclick="goPage('produk')">Katalog Produk</div>
+<div class="menu-item" onclick="goPage('testi')">Testimoni</div><div class="menu-item" onclick="goPage('contact')">Kontak Kami</div>
+<div class="menu-item" style="background:#000;color:#fff" onclick="goPage('login')">Dashboard Admin</div>
+<div style="padding:16px 14px;font-size:12px;color:#888">© VarrOrder • Database Terhubung</div></div>
+
+<div class="nav">
+<button id="nav-home" class="on" onclick="goPage('home')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.3"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M9 22V12h6v10"/></svg>HOME</button>
+<button id="nav-produk" onclick="goPage('produk')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.3"><circle cx="8" cy="21" r="1.5" fill="black"/><circle cx="19" cy="21" r="1.5" fill="black"/><path d="M2 2h2l2 12h14l2-8H6"/></svg>PRODUCT</button>
+<button id="nav-testi" onclick="goPage('testi')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.3"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8"/></svg>TESTI</button>
+<button id="nav-contact" onclick="goPage('contact')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.3"><path d="M22 16.9v3.6a2.5 2.5 0 0 1-2.5 2.5C10.5 23 2.5 15 2.5 5A2.5 2.5 0 0 1 5 2.5h3.6A2 2 0 0 1 10.5 4L12 8a2 2 0 0 1-.9 2.2L9 12.3a16 16 0 0 0 3.7 3.7l2.1-2.1a2 2 0 0 1 2.2-.9l4 1.5a2 2 0 0 1 1 2.4Z"/></svg>CONTACT</button></div>
+
+<div id="paymentModal" class="modal-bg" onclick="closePayment()"><div class="modal" onclick="event.stopPropagation()">
+<div class="win-head"><span>bayar.exe</span><span class="win-btns"><span>-</span><span>□</span><span style="background:#fff;color:#000" onclick="closePayment()">X</span></span></div>
+<div class="modal-body"><div class="qris-head"><b class="pix" style="font-size:17px">TF Dana Only</b>
+<div class="qris-x" onclick="closePayment()"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><path d="M5 5l14 14M19 5L5 19"/></svg></div></div>
+<div class="price-box"><b class="pix" id="payPrice" style="font-size:16px">Rp0</b><button class="btn white" onclick="salinHarga()">Salin</button></div>
+<div class="dana-box"><div style="font-size:12px;font-weight:900;color:#888">NOMOR DANA</div>
+<div class="pix" style="font-size:19px;margin:10px 0">083196097318</div>
+<div style="font-weight:900">Tanpa Nama</div>
+<div style="font-size:13px;margin-top:6px">TF Dana Only, pastikan nomor dan nominal benar sebelum transfer.</div></div>
+<button class="btn-simpan" onclick="salinDana()">Salin Nomor Dana</button>
+<label class="upload"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.4"><path d="M12 16V4m0 0 4 4m-4-4L8 8"/><path d="M4 16v4h16v-4"/></svg><span>Pilih foto bukti transfer</span><input type="file" accept="image/*" hidden onchange="buktiNama.innerText=this.files[0]?.name||''"></label>
+<div id="buktiNama" style="font-size:12px;text-align:center;margin-top:6px"></div>
+<div class="detail-box"><div class="pix" style="font-size:10px;margin-bottom:10px">DETAIL PESANAN</div>
+<div class="detail-row"><span class="k">Barang</span><span class="v" id="dBarang">-</span></div>
+<div class="detail-row"><span class="k">Paket</span><span class="v" id="dRole">-</span></div>
+<div class="detail-row"><span class="k">Masa aktif</span><span class="v" id="dMasa">-</span></div>
+<div class="detail-row"><span class="k">Harga</span><span class="v" id="dHarga">-</span></div>
+<div class="detail-row"><span class="k">Tanggal</span><span class="v" id="dTanggal">-</span></div></div>
+<div class="note-box"><b>!</b> Setelah TF Dana, hubungi admin untuk mendapatkan panel kamu.</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px"><button class="btn white" onclick="goTelegram()">TELEGRAM</button><button class="btn black" onclick="goWhatsapp()">WHATSAPP</button></div>
+</div></div></div>
+
+<div id="dapOverlay" class="dap-overlay" onclick="if(event.target===this)closeDapModal()"><div class="dap-modal">
+<h3 id="dapModalTitle" class="pix" style="font-size:14px;margin:0">VarrOrder</h3><p id="dapModalText">...</p>
+<div style="display:flex;gap:10px;margin-top:16px"><button id="dapModalCancel" class="dap-btn" style="display:none" onclick="closeDapModal(false)">BATAL</button>
+<button id="dapModalOk" class="dap-btn" style="background:#000;color:#fff" onclick="closeDapModal(true)">OKE</button></div></div></div>
+
+<script>
+let AC;function clickSound(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();let t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain(),f=AC.createBiquadFilter();o.type='triangle';o.frequency.setValueAtTime(620,t);o.frequency.exponentialRampToValueAtTime(180,t+.07);f.type='lowpass';f.frequency.value=1400;g.gain.setValueAtTime(.22,t);g.gain.exponentialRampToValueAtTime(.001,t+.09);o.connect(f);f.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+.1)}catch(e){}}
+document.addEventListener('pointerdown',e=>{let el=e.target.closest('button,.btn-dap,.btn-theme,.info-card,.menu-item,.akses,.speaker,#introSpeaker');if(!el)return;clickSound();if(navigator.vibrate)navigator.vibrate(8);
+let r=el.getBoundingClientRect(),s=Math.max(r.width,r.height),rip=document.createElement('span');rip.className='ripple';rip.style.cssText=`width:${s}px;height:${s}px;left:${e.clientX-r.left-s/2}px;top:${e.clientY-r.top-s/2}px`;el.appendChild(rip);setTimeout(()=>rip.remove(),600)});
+let introDone=false;
+function skipIntro(){if(introDone)return;introDone=true;intro.classList.add('hide');try{introVid.pause()}catch(e){}setTimeout(()=>intro.remove(),650)}
+function toggleIntroSuara(){introVid.muted=!introVid.muted;btnSuara.innerText=introVid.muted?'Suara: mati':'Suara: hidup';introVid.play().catch(()=>{})}
+(function(){
+  let fallback=null;
+  introVid.addEventListener('timeupdate',()=>{if(introVid.duration&&isFinite(introVid.duration))introBar.style.width=Math.min(100,introVid.currentTime/introVid.duration*100)+'%'});
+  introVid.addEventListener('ended',()=>{introBar.style.width='100%';setTimeout(skipIntro,300)});
+  introVid.addEventListener('canplay',()=>{if(fallback){clearTimeout(fallback);fallback=null}});
+  introVid.addEventListener('error',()=>{if(!fallback)fallback=setTimeout(skipIntro,8000)},true);
+  if(introVid.ended){introBar.style.width='100%';setTimeout(skipIntro,300)}else{introVid.play().catch(()=>{})}
+})();
+function openMenu(){menuDrawer.classList.add('show');menuBg.classList.add('show')}
+function closeMenu(){menuDrawer.classList.remove('show');menuBg.classList.remove('show')}
+function toggleThemePop(e){e.stopPropagation();themePop.classList.toggle('show');themeBg.classList.toggle('show');syncThemeUI()}
+function closeThemePop(){themePop.classList.remove('show');themeBg.classList.remove('show')}
+function pickTheme(c){document.documentElement.style.setProperty('--main',c);syncThemeUI();setTimeout(closeThemePop,180)}
+function syncThemeUI(){let cur=getComputedStyle(document.documentElement).getPropertyValue('--main').trim().toLowerCase();document.querySelectorAll('.theme-pill').forEach(b=>b.querySelector('.aktif').style.display=b.dataset.color.toLowerCase()===cur?'inline-block':'none')}
+let curPage='home',navLock=false;
+function goPage(n){if(navLock||n===curPage&&n!=='produk'){closeMenu();return}navLock=true;document.body.classList.add('lock');pageTrans.classList.add('on');closeMenu();closeThemePop();
+setTimeout(()=>{document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('page-'+n).classList.add('active');curPage=n;
+document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('on'));let b=document.getElementById('nav-'+n);if(b)b.classList.add('on');
+bottomBar.classList.toggle('show',n==='produk'&&!!cur.harga);window.scrollTo(0,0);pageTrans.classList.remove('on');
+setTimeout(()=>{document.body.classList.remove('lock');navLock=false},600)},380)}
+let nama=localStorage.getItem('varr_nama')||'User';
+function renderNama(){namaUser.innerText=nama;namaUser2.innerText=nama;ava.innerText=ava2.innerText=(nama[0]||'U').toUpperCase()}
+function ubahNama(){let n=prompt('Nama kamu:',nama);if(n&&n.trim()){nama=n.trim();localStorage.setItem('varr_nama',nama);renderNama()}}
+renderNama();
+function toggleSuara(){vid.muted=!vid.muted;vid.play().catch(()=>{})}
+const products=[
+{id:"PANEL",desc:"Panel server buat menghidupkan aplikasi kamu. Pilih ukuran RAM sesuai kebutuhan, Panel 3GB sampai Unlimited.",prices:[
+["Panel 3GB","Panel Server","Rp2.000"],
+["Panel 4GB","Panel Server","Rp3.500"],
+["Panel 5GB","Panel Server","Rp4.000"],
+["Panel 6GB","Panel Server","Rp5.000"],
+["Panel 7GB","Panel Server","Rp6.500"],
+["Panel 8GB","Panel Server","Rp7.500"],
+["Panel 9GB","Panel Server","Rp8.500"],
+["Panel 10GB","Panel Server","Rp10.000"],
+["Panel Unlimited","Panel Server","Rp20.000"]]}];
+let curProd=0,cur={};
+function setTab(t){tabOrder.classList.toggle('on',t==='order');tabInfo.classList.toggle('on',t==='info');tabOrderBox.style.display=t==='order'?'block':'none';tabInfoBox.style.display=t==='info'?'block':'none'}
+function renderProduk(){prodPick.innerHTML=products.map((p,i)=>`<button class="${i===curProd?'on':''}" onclick="pilihProduk(${i})">${p.id}</button>`).join('');
+let p=products[curProd];prodDesc.innerText=p.desc;infoDesc.innerText=p.id+' - '+p.desc;
+aksesGrid.innerHTML=p.prices.map((pr,i)=>`<button class="akses c${i%6} ${cur.apk===p.id&&cur.paket===pr[0]&&cur.masa===pr[1]?'sel':''}" onclick="pilihAkses(${i})"><b>${pr[0]}</b><span>${pr[1]}</span><strong>${pr[2]}</strong></button>`).join('')}
+function pilihProduk(i){curProd=i;cur={};bottomBar.classList.remove('show');renderProduk()}
+function pilihAkses(i){let p=products[curProd],pr=p.prices[i];cur={apk:p.id,paket:pr[0],masa:pr[1],harga:pr[2]};bottomText.innerText=`${pr[0]}, ${pr[2]}`;bottomBar.classList.add('show');renderProduk()}
+renderProduk();
+function openQris(){if(!cur.harga)return;payPrice.innerText=cur.harga;dBarang.innerText=cur.apk;dRole.innerText=cur.paket;dMasa.innerText=cur.masa;dHarga.innerText=cur.harga;dTanggal.innerText=new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});paymentModal.classList.add('show')}
+function closePayment(){paymentModal.classList.remove('show')}
+function salinHarga(){navigator.clipboard.writeText(cur.harga.replace(/[^0-9]/g,''));showDapModal('DISALIN','Nominal '+cur.harga+' sudah disalin.')}
+function salinDana(){navigator.clipboard.writeText('083196097318');showDapModal('DISALIN','Nomor Dana 083196097318 sudah disalin.')}
+function goWhatsapp(){window.open('https://wa.me/6283196097318?text='+encodeURIComponent(`Hallo admin VarrOrder, saya ${nama} ingin konfirmasi pembayaran TF Dana\n\nProduk: ${cur.paket}\nHarga: ${cur.harga}\n\nIni bukti TF saya, minta panelnya ya`))}
+function goTelegram(){window.open('https://t.me/kingHxVarr')}
+function doLogin(){if(u.value.trim()==='KingVarr'&&p.value==='VarrAdmin'){goPage('admin');renderAdmin()}else err.style.display='block'}
+function logout(){goPage('login')}
+let list=JSON.parse(localStorage.getItem('varr_products')||'[]');
+function renderAdmin(){listProduk.innerHTML=list.length?list.map((x,i)=>`<div class="akses c3" style="min-height:auto;margin-bottom:10px"><b>${x.name}</b><span>${x.price} • ${x.role||''}</span><span onclick="delProd(${i})" style="cursor:pointer;font-weight:900">Hapus X</span></div>`).join(''):'<div style="color:#888">Belum ada produk tambahan.</div>';totalProduk.innerText=products.length+list.length}
+function delProd(i){list.splice(i,1);localStorage.setItem('varr_products',JSON.stringify(list));renderAdmin();refreshDeleteList()}
+function addProduct(){let n=newName.value.trim(),h=newPrice.value.trim(),r=newRoleWrap.dataset.value;if(!n||!h||!r)return showDapModal('LENGKAPI DATA','Isi Nama, Harga dan Paket dulu bre!');
+list.push({name:n,price:h,role:r});localStorage.setItem('varr_products',JSON.stringify(list));renderAdmin();refreshDeleteList();showDapModal('BERHASIL','Produk berhasil ditambah!')}
+async function deleteProduct(){let n=delProductWrap.dataset.value,r=delRoleWrap.dataset.value;if(!n||!r)return showDapModal('BELUM LENGKAP','Pilih Produk & Paket dulu bre!');
+if(!await showDapModal('HAPUS PRODUK',`Yakin hapus ${n} paket ${r}?`,true,'YA, HAPUS'))return;
+list=list.filter(x=>!(x.name===n&&x.role===r));localStorage.setItem('varr_products',JSON.stringify(list));renderAdmin();refreshDeleteList();showDapModal('BERHASIL','Produk berhasil dihapus!')}
+let dapResolve;function showDapModal(j,t,cancel=false,ok='OKE'){dapModalTitle.innerText=j;dapModalText.innerText=t;dapModalOk.innerText=ok;dapModalCancel.style.display=cancel?'block':'none';dapOverlay.classList.add('show');return new Promise(r=>dapResolve=r)}
+function closeDapModal(v=true){dapOverlay.classList.remove('show');if(dapResolve)dapResolve(v)}
+function buatDapSelect(id,opts){let w=document.getElementById(id);let btn=w.querySelector('.dap-select-btn span'),le=w.querySelector('.dap-select-list');
+le.innerHTML=opts.map(o=>`<div class="dap-opt" data-v="${o}">${o}<span class="dot"></span></div>`).join('');
+w.querySelector('.dap-select-btn').onclick=e=>{e.stopPropagation();document.querySelectorAll('.dap-select-wrap.open').forEach(x=>{if(x!==w)x.classList.remove('open')});w.classList.toggle('open')};
+le.querySelectorAll('.dap-opt').forEach(o=>o.onclick=()=>{le.querySelectorAll('.dap-opt').forEach(x=>x.classList.remove('active'));o.classList.add('active');btn.innerText=o.dataset.v;w.dataset.value=o.dataset.v;w.classList.remove('open')})}
+document.addEventListener('click',()=>document.querySelectorAll('.dap-select-wrap.open').forEach(w=>w.classList.remove('open')));
+function refreshDeleteList(){buatDapSelect('delProductWrap',[...new Set([...products.map(p=>p.id),...list.map(x=>x.name)])])}
+buatDapSelect('newRoleWrap',['Panel 3GB','Panel 4GB','Panel 5GB','Panel 6GB','Panel 7GB','Panel 8GB','Panel 9GB','Panel 10GB','Panel Unlimited']);
+buatDapSelect('delRoleWrap',['Panel 3GB','Panel 4GB','Panel 5GB','Panel 6GB','Panel 7GB','Panel 8GB','Panel 9GB','Panel 10GB','Panel Unlimited']);
+refreshDeleteList();renderAdmin();
+document.documentElement.style.setProperty('--main','#111111');
+syncThemeUI();
+</script></body></html>
