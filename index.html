@@ -275,15 +275,15 @@ renderNama();
 function toggleSuara(){vid.muted=!vid.muted;vid.play().catch(()=>{})}
 const products=[
 {id:"PANEL",desc:"Panel server buat menghidupkan aplikasi kamu. Pilih ukuran RAM sesuai kebutuhan, Panel 3GB sampai Unlimited.",prices:[
-["Panel 3GB","Panel Server","Rp2.000"],
-["Panel 4GB","Panel Server","Rp3.500"],
-["Panel 5GB","Panel Server","Rp4.000"],
-["Panel 6GB","Panel Server","Rp5.000"],
-["Panel 7GB","Panel Server","Rp6.500"],
-["Panel 8GB","Panel Server","Rp7.500"],
-["Panel 9GB","Panel Server","Rp8.500"],
-["Panel 10GB","Panel Server","Rp10.000"],
-["Panel Unlimited","Panel Server","Rp20.000"]]}];
+["Panel 3GB","Panel Server","OFF"],
+["Panel 4GB","Panel Server","OFF"],
+["Panel 5GB","Panel Server","Rp5.000"],
+["Panel 6GB","Panel Server","Rp6.000"],
+["Panel 7GB","Panel Server","Rp7.000"],
+["Panel 8GB","Panel Server","Rp8.000"],
+["Panel unlimited","Panel Server","Rp9.000"],
+["Reseler panel","Panel Server","Rp10.000"],
+["Admin panel","Panel Server","Rp20.000"]]}];
 let curProd=0,cur={};
 function setTab(t){tabOrder.classList.toggle('on',t==='order');tabInfo.classList.toggle('on',t==='info');tabOrderBox.style.display=t==='order'?'block':'none';tabInfoBox.style.display=t==='info'?'block':'none'}
 function renderProduk(){prodPick.innerHTML=products.map((p,i)=>`<button class="${i===curProd?'on':''}" onclick="pilihProduk(${i})">${p.id}</button>`).join('');
